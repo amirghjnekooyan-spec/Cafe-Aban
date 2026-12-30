@@ -1701,4 +1701,27 @@ ul {
     }
 
 }
-    
+
+
+@media (max-width: 768px) {
+
+    .reservation-section {
+        padding: 60px 20px;
+    }
+
+    .reservation-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .reservation-info {
+        width: 100%;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .reservation-form {
+        width: 100%;
+    }
+
+}
