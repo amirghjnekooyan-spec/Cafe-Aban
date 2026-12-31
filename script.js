@@ -1,196 +1,132 @@
 
-// دریافت تمام گزینه های منوی سایت
+document.addEventListener("DOMContentLoaded", function () {
 
-const menuLinks = document.querySelectorAll(".nav-menu a");
+    // ==========================================
+    // 1. فعال شدن لینک های منوی سایت
+    // ==========================================
 
-// بررسی تمام گزینه های منو
+    const navLinks = document.querySelectorAll(".nav-menu a");
 
-menuLinks.forEach(function(link) {
+    navLinks.forEach(link => {
 
-    // گوش دادن به کلیک کاربر
+        link.addEventListener("click", function () {
 
-    link.addEventListener("click", function() {
-
-        // حذف رنگ فعال از تمام گزینه ها
-
-        menuLinks.forEach(function(item) {
-            item.classList.remove("active");
-        });
-
-        // فعال کردن گزینه انتخاب شده
-
-        this.classList.add("active");
-
-    });
-
-});
-
-// انتخاب تمام تصاویر گالری
-const galleryImages = document.querySelectorAll(".gallery-grid .card img");
-
-// انتخاب پنجره نمایش تصویر بزرگ
-const lightbox = document.getElementById("lightbox");
-
-// انتخاب تصویر داخل پنجره
-const lightboxImage = document.getElementById("lightboxImage");
-
-// انتخاب دکمه بستن
-const lightboxClose = document.getElementById("lightboxClose");
-
-// باز کردن تصویر با کلیک روی آن
-galleryImages.forEach(function(image) {
-
-    image.addEventListener("click", function() {
-
-        lightboxImage.src = image.src;
-
-        lightbox.style.display = "flex";
-
-    });
-
-});
-
-// بستن تصویر با کلیک روی دکمه ضربدر
-
-lightboxClose.addEventListener("click", function() {
-
-    lightbox.style.display = "none";
-
-});
-
-// بستن تصویر با کلیک روی فضای تیره
-
-lightbox.addEventListener("click", function(event) {
-
-    if (event.target === lightbox) {
-
-        lightbox.style.display = "none";
-
-    }
-
-});
-
-// بستن تصویر با کلید Escape
-
-document.addEventListener("keydown", function(event) {
-
-    if (event.key === "Escape") {
-
-        lightbox.style.display = "none";
-
-    }
-
-});
-
-// انتخاب تمام لینک های داخلی سایت
-
-const scrollLinks = document.querySelectorAll('a[href^="#"]');
-
-// بررسی لینک ها
-
-scrollLinks.forEach(function(link) {
-
-    link.addEventListener("click", function(event) {
-
-        const targetId = this.getAttribute("href");
-
-        // جلوگیری از اجرای لینک خالی
-
-        if (targetId === "#") {
-            return;
-        }
-
-        // پیدا کردن بخش مقصد
-
-        const targetSection = document.querySelector(targetId);
-
-        if (targetSection) {
-
-            event.preventDefault();
-
-            // حرکت نرم به بخش موردنظر
-
-            targetSection.scrollIntoView({
-                behavior: "smooth"
+            navLinks.forEach(item => {
+                item.classList.remove("active");
             });
 
+            this.classList.add("active");
+
+        });
+
+    });
+
+
+    // ==========================================
+    // 2. گالری تصاویر و لایت باکس
+    // ==========================================
+
+    const galleryImages = document.querySelectorAll(
+        ".gallery-grid .card img"
+    );
+
+    const lightbox = document.getElementById("lightbox");
+
+    const lightboxImage = document.getElementById("lightboxImage");
+
+    const lightboxClose = document.getElementById("lightboxClose");
+
+
+    galleryImages.forEach(image => {
+
+        image.addEventListener("click", function () {
+
+            if (!lightbox || !lightboxImage) return;
+
+            lightboxImage.src = this.src;
+
+            lightboxImage.alt = this.alt;
+
+            lightbox.hidden = false;
+
+        });
+
+    });
+
+
+    function closeLightbox() {
+
+        if (!lightbox || !lightboxImage) return;
+
+        lightbox.hidden = true;
+
+        lightboxImage.src = "";
+
+    }
+
+
+    if (lightboxClose) {
+
+        lightboxClose.addEventListener("click", closeLightbox);
+
+    }
+
+
+    if (lightbox) {
+
+        lightbox.addEventListener("click", function (event) {
+
+            if (event.target === lightbox) {
+                closeLightbox();
+            }
+
+        });
+
+    }
+
+
+    // ==========================================
+    // 3. بستن لایت باکس با کلید Escape
+    // ==========================================
+
+    document.addEventListener("keydown", function (event) {
+
+        if (
+            event.key === "Escape" &&
+            lightbox &&
+            !lightbox.hidden
+        ) {
+
+            closeLightbox();
+
         }
 
     });
 
-});
 
-// انتخاب دکمه بازگشت به بالا
+    // ==========================================
+    // 4. اسکرول نرم بین بخش های سایت
+    // ==========================================
 
-const backToTop = document.querySelector(".back-to-top");
+    const allLinks = document.querySelectorAll('a[href^="#"]');
 
-// بررسی کلیک روی دکمه
+    allLinks.forEach(link => {
 
-backToTop.addEventListener("click", function(event) {
+        link.addEventListener("click", function (event) {
 
-    event.preventDefault();
+            const targetId = this.getAttribute("href");
 
-    // حرکت نرم به ابتدای صفحه
+            if (targetId === "#") return;
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+            const targetSection = document.querySelector(targetId);
 
-});
+            if (targetSection) {
 
-// انتخاب دکمه های دسته بندی منو
+                event.preventDefault();
 
-const filterButtons = document.querySelectorAll(".filter-btn");
-
-// انتخاب تمام کارت های محصولات
-
-const menuCards = document.querySelectorAll(".menu-card");
-
-// بررسی کلیک روی دکمه های دسته بندی
-
-filterButtons.forEach(function(button) {
-
-    button.addEventListener("click", function() {
-
-        // دریافت دسته بندی انتخاب شده
-
-        const selectedCategory = this.dataset.filter;
-
-        // حذف کلاس فعال از تمام دکمه ها
-
-        filterButtons.forEach(function(item) {
-
-            item.classList.remove("active");
-
-        });
-
-        // فعال کردن دکمه انتخاب شده
-
-        this.classList.add("active");
-
-        // بررسی تمام محصولات
-
-        menuCards.forEach(function(card) {
-
-            // دریافت دسته بندی محصول
-
-            const productCategory = card.dataset.category;
-
-            // نمایش همه محصولات
-
-            if (
-                selectedCategory === "all" ||
-                selectedCategory === productCategory
-            ) {
-
-                card.style.display = "";
-
-            } else {
-
-                // مخفی کردن محصولات نامرتبط
-
-                card.style.display = "none";
+                targetSection.scrollIntoView({
+                    behavior: "smooth"
+                });
 
             }
 
@@ -198,139 +134,281 @@ filterButtons.forEach(function(button) {
 
     });
 
-});
 
-// منوی موبایل
-const menuToggle = document.querySelector(".menu-toggle");
-const navMenu = document.querySelector(".nav-menu");
+    // ==========================================
+    // 5. دکمه بازگشت به بالای صفحه
+    // ==========================================
 
-// باز و بسته کردن منو با کلیک روی همبرگری
-menuToggle.addEventListener("click", function() {
+    const backToTop = document.querySelector(".back-to-top");
 
-    navMenu.classList.toggle("active");
+    if (backToTop) {
 
-    // تغییر وضعیت دسترسی منو
-    const isOpen = navMenu.classList.contains("active");
+        backToTop.addEventListener("click", function () {
 
-    menuToggle.setAttribute("aria-expanded", isOpen);
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
 
-});
+        });
 
-// بستن منو بعد از کلیک روی لینک‌ها
-const navLinks = document.querySelectorAll(".nav-menu a");
+    }
 
-navLinks.forEach(function(link) {
 
-    link.addEventListener("click", function() {
+    // ==========================================
+    // 6. فیلتر محصولات منو
+    // ==========================================
 
-        navMenu.classList.remove("active");
+    const filterButtons = document.querySelectorAll(".filter-btn");
 
-        menuToggle.setAttribute("aria-expanded", "false");
+    const menuCards = document.querySelectorAll(".menu-card");
+
+
+    filterButtons.forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            const selectedCategory = this.dataset.filter;
+
+            filterButtons.forEach(item => {
+                item.classList.remove("active");
+            });
+
+            this.classList.add("active");
+
+
+            menuCards.forEach(card => {
+
+                const cardCategory = card.dataset.category;
+
+                if (
+                    selectedCategory === "all" ||
+                    selectedCategory === cardCategory
+                ) {
+
+                    card.style.display = "";
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+        });
 
     });
 
-});
 
-// فرم رزرو میز کافه آبان
+    // ==========================================
+    // 7. منوی موبایل
+    // ==========================================
 
-const reservationForm = document.querySelector(".reservation-form form");
+    const menuToggle = document.querySelector(".menu-toggle");
 
-const dateSelect = document.querySelector("#reserve-date");
-const timeSelect = document.querySelector("#reserve-time");
-
-// اضافه کردن تاریخ‌های قابل رزرو
-for (let i = 0; i < 14; i++) {
-
-    const date = new Date();
-
-    date.setDate(date.getDate() + i);
-
-    const dateValue = date.toISOString().split("T")[0];
-
-    const dateText = date.toLocaleDateString("fa-IR", {
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric"
-    });
-
-    const option = document.createElement("option");
-
-    option.value = dateValue;
-    option.textContent = dateText;
-
-    dateSelect.appendChild(option);
-
-}
-
-// اضافه کردن ساعت‌های رزرو
-for (let hour = 9; hour <= 23; hour++) {
-
-    const option = document.createElement("option");
-
-    const time = String(hour).padStart(2, "0") + ":00";
-
-    option.value = time;
-    option.textContent = hour.toLocaleString("fa-IR") + ":۰۰";
-
-    timeSelect.appendChild(option);
-
-}
+    const navMenu = document.querySelector(".nav-menu");
 
 
-// بررسی اطلاعات فرم هنگام ثبت
-reservationForm.addEventListener("submit", function(event) {
+    if (menuToggle && navMenu) {
 
-    // جلوگیری از ارسال واقعی فرم
-    event.preventDefault();
+        menuToggle.addEventListener("click", function () {
 
-    const fullName = document.querySelector("#full-name").value.trim();
+            navMenu.classList.toggle("active");
 
-    const phone = document.querySelector("#phone").value.trim();
+            const isOpen = navMenu.classList.contains("active");
 
-    const reserveDate = dateSelect.value;
+            menuToggle.setAttribute("aria-expanded", isOpen);
 
-    const reserveTime = timeSelect.value;
+        });
 
-    const guests = document.querySelector("#guests").value;
+
+        navLinks.forEach(link => {
+
+            link.addEventListener("click", function () {
+
+                navMenu.classList.remove("active");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+            });
+
+        });
+
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+
+                navMenu.classList.remove("active");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+            }
+
+        });
+
+    }
+
+
+    // ==========================================
+    // 8. فرم رزرو میز
+    // ==========================================
+
+    const reservationForm = document.getElementById("reservationForm");
+
+    const dateSelect = document.getElementById("reserve-date");
+
+    const timeSelect = document.getElementById("reserve-time");
 
 
     // تبدیل اعداد فارسی و عربی به انگلیسی
-    const englishPhone = phone
-        .replace(/[۰-۹]/g, digit => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit))
-        .replace(/[٠-٩]/g, digit => "٠١٢٣٤٥٦٧٨٩".indexOf(digit));
 
+    function convertToEnglishNumbers(value) {
 
-    // بررسی نام
-    if (fullName.length < 3) {
+        const persianNumbers = "۰۱۲۳۴۵۶۷۸۹";
 
-        alert("لطفاً نام و نام خانوادگی خود را وارد کنید.");
+        const arabicNumbers = "٠١٢٣٤٥٦٧٨٩";
 
-        return;
+        return value.replace(/[۰-۹٠-٩]/g, function (number) {
 
-    }
+            let index = persianNumbers.indexOf(number);
 
-    // بررسی شماره موبایل
-    if (!/^09\d{9}$/.test(englishPhone)) {
+            if (index === -1) {
+                index = arabicNumbers.indexOf(number);
+            }
 
-        alert("لطفاً شماره موبایل معتبر وارد کنید.");
+            return index;
 
-        return;
+        });
 
     }
 
-    // بررسی تاریخ، ساعت و تعداد نفرات
-    if (!reserveDate || !reserveTime || !guests) {
 
-        alert("لطفاً تاریخ، ساعت و تعداد نفرات را انتخاب کنید.");
+    // ساخت تاریخ های قابل رزرو
 
-        return;
+    if (dateSelect) {
+
+        const today = new Date();
+
+        for (let i = 0; i < 14; i++) {
+
+            const date = new Date(today);
+
+            date.setDate(today.getDate() + i);
+
+            const year = date.getFullYear();
+
+            const month = String(date.getMonth() + 1).padStart(2, "0");
+
+            const day = String(date.getDate()).padStart(2, "0");
+
+            const dateValue = `${year}-${month}-${day}`;
+
+            const dateText = date.toLocaleDateString("fa-IR");
+
+            const option = document.createElement("option");
+
+            option.value = dateValue;
+
+            option.textContent = dateText;
+
+            dateSelect.appendChild(option);
+
+        }
 
     }
 
-    // نمایش پیام موفقیت
-    alert("درخواست رزرو شما با موفقیت ثبت شد! ☕");
 
-    reservationForm.reset();
+    // ساخت ساعت های رزرو
+
+    if (timeSelect) {
+
+        for (let hour = 9; hour <= 23; hour++) {
+
+            const option = document.createElement("option");
+
+            option.value = `${String(hour).padStart(2, "0")}:00`;
+
+            option.textContent = `${hour}:00`;
+
+            timeSelect.appendChild(option);
+
+        }
+
+    }
+
+
+    // بررسی و ارسال فرم رزرو
+
+    if (reservationForm) {
+
+        reservationForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+
+            const name = document.getElementById("full-name").value.trim();
+
+            const phone = convertToEnglishNumbers(
+                document.getElementById("phone").value.trim()
+            );
+
+            const date = dateSelect ? dateSelect.value : "";
+
+            const time = timeSelect ? timeSelect.value : "";
+
+            const guests = document.getElementById("guests").value;
+
+
+            if (name.length < 3) {
+
+                alert("لطفاً نام خود را به درستی وارد کنید.");
+
+                return;
+
+            }
+
+
+            if (!/^09\d{9}$/.test(phone)) {
+
+                alert("شماره موبایل وارد شده معتبر نیست.");
+
+                return;
+
+            }
+
+
+            if (!date || !time || !guests) {
+
+                alert("لطفاً تمام اطلاعات رزرو را تکمیل کنید.");
+
+                return;
+
+            }
+
+
+            alert(
+
+                "درخواست رزرو شما ثبت شد!\n\n" +
+
+                "نام: " + name + "\n" +
+
+                "شماره تماس: " + phone + "\n" +
+
+                "تاریخ: " + date + "\n" +
+
+                "ساعت: " + time + "\n" +
+
+                "تعداد نفرات: " + guests
+
+            );
+
+
+            reservationForm.reset();
+
+        });
+
+    }
 
 });

@@ -1,12 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 
@@ -14,54 +6,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>کافه آبان</title>
+    <meta name="description" content="کافه آبان؛ قهوه تخصصی، شیرینی تازه و فضایی آرام در قلب تهران.">
 
-    <link rel="stylesheet" href="./style.css">
+    <title>کافه آبان | قهوه و لحظه‌های آرام</title>
 
-    <!-- فونت فارسی وزیرمتن -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <link rel="stylesheet" href="./style.css">
 </head>
 
-<body>
+<body id="home">
 
     <!-- هدر سایت -->
     <header class="site-header">
 
         <nav class="navbar">
 
-            <!-- لوگوی کافه -->
             <a href="#home" class="logo">
-
-                <img src="./images/coffee-cup.png" alt="لوگوی کافه">
-
+                <img src="./images/coffee-cup.png" alt="لوگوی کافه آبان">
                 <span>کافه آبان</span>
-
             </a>
 
-            <!-- منوی اصلی -->
-            <ul class="nav-menu">
+            <ul class="nav-menu" id="primary-navigation">
 
                 <li><a href="#home">صفحه اصلی</a></li>
-
                 <li><a href="#menu">منوی کافه</a></li>
-
                 <li><a href="#about">درباره ما</a></li>
-
                 <li><a href="#gallery">گالری تصاویر</a></li>
-
                 <li><a href="#reservation">رزرو میز</a></li>
-
                 <li><a href="#contact">تماس با ما</a></li>
 
             </ul>
 
-            <!-- دکمه منوی موبایل -->
-
-            <button class="menu-toggle" aria-label="باز کردن منو" aria-expanded="false">
+            <button class="menu-toggle"
+                type="button"
+                aria-label="باز کردن منو"
+                aria-expanded="false"
+                aria-controls="primary-navigation">
 
                 <span></span>
                 <span></span>
@@ -69,11 +53,8 @@
 
             </button>
 
-            <!-- دکمه رزرو -->
             <a href="#reservation" class="reservation-btn">
-
                 رزرو میز
-
             </a>
 
         </nav>
@@ -82,34 +63,30 @@
 
 
     <main>
-        <!-- بخش اصلی هدر سایت -->
+
+        <!-- بخش اصلی سایت -->
         <section class="hero">
-            <!-- محتوای متنی سمت راست هدر -->
 
             <div class="hero-content">
-                <!-- معرفی کوتاه کافه -->
+
                 <span class="hero-badge">
-                    کافه دنج در قلب تهران
+                    کافه‌ای دنج در قلب تهران
                 </span>
 
-                <!-- عنوان هدر اصلی -->
-
                 <h1>
-                    یک فنجان قهواه،
+                    یک فنجان قهوه،
                     کمی مکث.
                 </h1>
-                <!-- توضیحات کوتاه درباره کافه -->
 
                 <p class="hero-description">
-                     به کافه آبان خوش آمدید.
-                     اینجاا قهوه با حوصله آماده میشود.
-                     شیرینی ها تازه اند
-                     و همه چیز برای یک گفتگوی دلچسب مهیاست.
+                    به کافه آبان خوش آمدید.
+                    اینجا قهوه با حوصله آماده می‌شود،
+                    شیرینی‌ها تازه‌اند
+                    و همه چیز برای یک گفت‌وگوی دلچسب مهیاست.
                 </p>
 
-                <!-- دکمه های هدر اصلی -->
-
                 <div class="hero-buttons">
+
                     <a href="#menu" class="btn-primary">
                         مشاهده منو
                     </a>
@@ -117,429 +94,439 @@
                     <a href="#reservation" class="btn-secondary">
                         رزرو میز
                     </a>
+
                 </div>
 
             </div>
 
-            <!-- تصویر فضای داخلی کافه -->
-             <div class="hero-image">
+            <div class="hero-image">
+
                 <img src="./images/hero.jpg"
-                 alt="فضای داخلی کافه آبان">
-             </div>
+                    alt="فضای داخلی کافه آبان">
+
+            </div>
+
         </section>
 
-        <!-- نوار اطلاعات کافه در پایین هدر -->
 
+        <!-- اطلاعات کافه -->
         <section class="hero-info">
-             <!-- اطلاعات نوع قهوه -->
 
-             <div class="info-item">
+            <div class="info-item">
                 <span>قهوه تخصصی</span>
-                <p>دانه های تازه و با کیفیت</p>
-             </div>
+                <p>دانه‌های تازه و باکیفیت</p>
+            </div>
 
-             <!-- اطلاعات ساعت کاری -->
+            <div class="info-item">
+                <span>هر روز میزبان شما هستیم</span>
+                <p>۸ صبح تا ۱۲ شب</p>
+            </div>
 
-             <div class="info-item">
-                <span>هروز بازیم</span>
-                <p>8 صبح تا 12 شب</p>
-             </div>
+            <div class="info-item">
+                <span>تهران، کریم‌خان</span>
+                <p>نزدیک خیابان نجات‌اللهی</p>
+            </div>
 
-             <!-- موقعیت کانی -->
-
-             <div class="info-item">
-                <span>تهران،کریم خان</span>
-                <p>نزدیکک خیابان نجات الهی</p>
-             </div>
         </section>
-<!-- محبوب های آبان -->
+
+
+        <!-- محبوب‌های آبان -->
         <section class="popular-section">
-            <!-- عنوان بخش -->
 
             <div class="section-header">
-
 
                 <span class="section-badge">
                     پیشنهاد آبان
                 </span>
 
-                <h2>محبوب های آبان</h2>
+                <h2>محبوب‌های آبان</h2>
 
                 <p>
-                    از قهوه های همیشگی تا شیرینی هاییی که زود تمام میشوند.
+                    از قهوه‌های همیشگی تا شیرینی‌هایی که زود تمام می‌شوند.
                 </p>
+
             </div>
 
-            <!-- کارت های محصولات -->
 
-                <div class="popular-products">
-                        <!-- محصول اول -->
+            <div class="popular-products">
 
-               
-                        <div class="product-card">
-                            <img src="./images/espresso.jpg" alt="قهوه اسپرسو">
+                <article class="product-card">
 
-                            <div class="product-info">
-                                <span class="product-category">نوشیدنی گرم</span>
-                                <h3>اسپرسو</h3>
-                                <p>دو پیمانه اسپرسو از ترکیب اختصاصی دانه های آبان</p>
+                    <img src="./images/espresso.jpg" alt="قهوه اسپرسو" loading="lazy">
 
-                                <div class="product-price">
-                                    <span>95,000 تومان</span>
-                                </div>
-                            </div>
+                    <div class="product-info">
+
+                        <span class="product-category">نوشیدنی گرم</span>
+
+                        <h3>اسپرسو</h3>
+
+                        <p>
+                            دو پیمانه اسپرسو از ترکیب اختصاصی دانه‌های آبان
+                        </p>
+
+                        <div class="product-price">
+                            <span>۹۵,۰۰۰ تومان</span>
                         </div>
 
-                        <!-- محصول دوم -->
-                        <div class="product-card">
-                            <img src="./images/cappuccino.jpg" alt="کاپوچینو">
-
-                            <div class="product-info">
-                                <span class="product-category">نوشیدنی گرم</span>
-                                                     <h3>کاپوچینو</h3>
-                                <p>اسپرسو، شیر گرم و یک لایه فوم مخملی</p>
-
-                                <div class="product-price">
-                                    <span>140,000 تومان</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- محصول سوم -->
-                        <div class="product-card">
-                            <img src="./images/latte.jpg" alt="قهوه لاته">
-
-                            <div class="product-info">
-                                <span class="product-category">نوشیدنی گرم</span>
-                                <h3>لاته</h3>
-                                <p>اسپرسو آبان و شیر بخار داده با بافت ابریشمی</p>
-
-                                <div class="product-price">
-                                    <span>145,000 تومان</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- محصول چهارم -->
-                        <div class="product-card">
-                            <img src="./images/croissant.jpg" alt="کروسان">
-
-                            <div class="product-info">
-                                <span class="product-category">صبحانه</span>
-                                <h3>کروسان</h3>
-                                <p>کروسان کره ای لایه لایه، تازه از فر</p>
-
-                                                          <div class="product-price">
-                                    <span>120,000 تومان</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- محصول پنجم -->
-                        <div class="product-card">
-                            <img src="./images/cheesecake.jpg" alt="چیز کیک">
-
-                        <div class="product-info">
-                            <span class="product-category">کیک</span>
-                            <h3>چیز کیک</h3>
-                            <p>چیز کیک خامه ای با سس و میوه های قرمز</p>
-
-                            <div class="product-price">
-                                <span>195,000 تومان</span>
-                            </div>
-                        </div>
                     </div>
 
-                    <!-- محصول ششم -->
-                    <div class="product-card">
-                        <img src="./images/iced.jpg" alt="آیس کافی">
+                </article>
 
-                        <div class="product-info">
-                            <span class="product-category">نوشیدنی سرد</span>
-                            <h3>آیس کافی</h3>
-                            <p>اسپرسو، شیر سرد و یخ؛ ساده و خنک</p>
 
-                            <div class="product-price">
-                                <span>155,000 تومان</span>
-                            </div>
+                <article class="product-card">
+
+                    <img src="./images/cappuccino.jpg" alt="کاپوچینو" loading="lazy">
+
+                    <div class="product-info">
+
+                        <span class="product-category">نوشیدنی گرم</span>
+
+                        <h3>کاپوچینو</h3>
+
+                        <p>
+                            اسپرسو، شیر گرم و یک لایه فوم مخملی
+                        </p>
+
+                        <div class="product-price">
+                            <span>۱۴۰,۰۰۰ تومان</span>
                         </div>
+
                     </div>
 
-                </div>
+                </article>
+
+
+                <article class="product-card">
+
+                    <img src="./images/latte.jpg" alt="قهوه لاته" loading="lazy">
+
+                    <div class="product-info">
+
+                        <span class="product-category">نوشیدنی گرم</span>
+
+                        <h3>لاته</h3>
+
+                        <p>
+                            اسپرسو آبان و شیر بخارداده با بافت ابریشمی
+                        </p>
+
+                        <div class="product-price">
+                            <span>۱۴۵,۰۰۰ تومان</span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="product-card">
+
+                    <img src="./images/croissant.jpg" alt="کروسان" loading="lazy">
+
+                    <div class="product-info">
+
+                        <span class="product-category">صبحانه</span>
+
+                        <h3>کروسان</h3>
+
+                        <p>
+                            کروسان کره‌ای لایه‌لایه، تازه از فر
+                        </p>
+
+                        <div class="product-price">
+                            <span>۱۲۰,۰۰۰ تومان</span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="product-card">
+
+                    <img src="./images/cheesecake.jpg" alt="چیزکیک" loading="lazy">
+
+                    <div class="product-info">
+
+                        <span class="product-category">کیک</span>
+
+                        <h3>چیزکیک</h3>
+
+                        <p>
+                            چیزکیک خامه‌ای با سس و میوه‌های قرمز
+                        </p>
+
+                        <div class="product-price">
+                            <span>۱۹۵,۰۰۰ تومان</span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="product-card">
+
+                    <img src="./images/iced.jpg" alt="آیس کافی" loading="lazy">
+
+                    <div class="product-info">
+
+                        <span class="product-category">نوشیدنی سرد</span>
+
+                        <h3>آیس کافی</h3>
+
+                        <p>
+                            اسپرسو، شیر سرد و یخ؛ ساده و خنک
+                        </p>
+
+                        <div class="product-price">
+                            <span>۱۵۵,۰۰۰ تومان</span>
+                        </div>
+
+                    </div>
+
+                </article>
+
             </div>
+
         </section>
 
-        <!-- بخش منوی محصولات کافه آبان -->
 
+        <!-- منوی محصولات -->
         <section class="menu-section" id="menu">
 
-            <!-- عنوان بخش منو -->
-             <div class="menu-header">
+            <div class="menu-header">
+
                 <span class="menu-label">☕ منوی کافه</span>
 
                 <h2>امروز چه میل دارید؟</h2>
 
                 <p>
-                    نوشیدنی،صبحانه یا یک پذیرایی تازه؛
+                    نوشیدنی، صبحانه یا یک پذیرایی تازه؛
                     اینجا انتخاب با شماست.
                 </p>
 
-                
-             </div>
+            </div>
 
-             <!-- دسته بندی محصولات -->
 
-             
+            <!-- فیلتر دسته‌بندی -->
             <div class="menu-filters">
 
-                <button class="filter-btn active" data-filter="all">همه</button>
+                <button type="button" class="filter-btn active"
+                    data-filter="all" aria-pressed="true">
+                    همه
+                </button>
 
-                <button class="filter-btn" data-filter="hot">نوشیدنی گرم</button>
+                <button type="button" class="filter-btn"
+                    data-filter="hot" aria-pressed="false">
+                    نوشیدنی گرم
+                </button>
 
-                <button class="filter-btn" data-filter="cold">نوشیدنی سرد</button>
+                <button type="button" class="filter-btn"
+                    data-filter="cold" aria-pressed="false">
+                    نوشیدنی سرد
+                </button>
 
-                <button class="filter-btn" data-filter="dessert">دسر</button>
+                <button type="button" class="filter-btn"
+                    data-filter="dessert" aria-pressed="false">
+                    دسر
+                </button>
 
-                <button class="filter-btn" data-filter="cake">کیک</button>
+                <button type="button" class="filter-btn"
+                    data-filter="cake" aria-pressed="false">
+                    کیک
+                </button>
 
-                <button class="filter-btn" data-filter="breakfast">صبحانه</button>
+                <button type="button" class="filter-btn"
+                    data-filter="breakfast" aria-pressed="false">
+                    صبحانه
+                </button>
 
             </div>
 
-             
 
-             <!-- لیست محصولات -->
+            <!-- محصولات منو -->
+            <div class="menu-products">
 
-             <div class="menu-products">
-
-                <div class="menu-card" data-category="hot">
+                <article class="menu-card" data-category="hot">
                     <div class="product-info">
                         <h3>لاته</h3>
-
-                        <p>
-                            اسپرسو با شیر بخار داده و بافتی ابریشمی
-                        </p>
+                        <p>اسپرسو با شیر بخارداده و بافتی ابریشمی</p>
                     </div>
-                    <span class="product-price">145,000 تومان</span>
-                </div>
+                    <span class="product-price">۱۴۵,۰۰۰ تومان</span>
+                </article>
 
-                <!-- دومی -->
 
-                <div class="menu-card"data-category="hot">
+                <article class="menu-card" data-category="hot">
                     <div class="product-info">
-                        <h3>کاپو چینو</h3>
-
-                        <p>
-                            اسپرسو، شیر گرم و یک لایه فوم مخملی
-                        </p>
+                        <h3>کاپوچینو</h3>
+                        <p>اسپرسو، شیر گرم و یک لایه فوم مخملی</p>
                     </div>
-                    <span class="product-price">140,000 تومان</span>
-                </div>
+                    <span class="product-price">۱۴۰,۰۰۰ تومان</span>
+                </article>
 
-                <!-- سومی -->
 
-                <div class="menu-card"data-category="hot">
+                <article class="menu-card" data-category="hot">
                     <div class="product-info">
                         <h3>اسپرسو</h3>
-
-                        <p>
-                            دوپیمانه اسپرسو از ترکیب اختصاصی دانه های آبان
-                        </p>
+                        <p>دو پیمانه اسپرسو از ترکیب اختصاصی دانه‌های آبان</p>
                     </div>
-                    <span class="product-price">95,000 تومان</span>
-                </div>
-                <!-- چهارمی -->
+                    <span class="product-price">۹۵,۰۰۰ تومان</span>
+                </article>
 
-                <div class="menu-card" data-category="cold">
+
+                <article class="menu-card" data-category="cold">
                     <div class="product-info">
-                        <h3> آیس کافی</h3>
-
-                        <p>
-                            اسپرسو،شیر سرد و یخ؛ساده و خنک
-                        </p>
+                        <h3>آیس کافی</h3>
+                        <p>اسپرسو، شیر سرد و یخ؛ ساده و خنک</p>
                     </div>
-                    <span class="product-price">155,000 تومان</span>
-                </div>
+                    <span class="product-price">۱۵۵,۰۰۰ تومان</span>
+                </article>
 
-                <!-- پنحمی -->
 
-                <div class="menu-card" data-category="dessert">
+                <article class="menu-card" data-category="cake">
                     <div class="product-info">
-                        <h3>چیز کیک</h3>
-
-                        <p>
-                            چیز کیک خامه ای با سس و میوه های قرمز
-                        </p>
+                        <h3>چیزکیک</h3>
+                        <p>چیزکیک خامه‌ای با سس و میوه‌های قرمز</p>
                     </div>
-                    <span class="product-price">195,000 تومان</span>
-                </div>
+                    <span class="product-price">۱۹۵,۰۰۰ تومان</span>
+                </article>
 
-                <!-- شیشمی -->
 
-                <div class="menu-card" data-category="cake">
+                <article class="menu-card" data-category="breakfast">
                     <div class="product-info">
                         <h3>کروسان</h3>
-
-                        <p>
-                            کروسان کره ای لایه لایه، تازه از فر
-                        </p>
+                        <p>کروسان کره‌ای لایه‌لایه، تازه از فر</p>
                     </div>
-                    <span class="product-price">120,000 تومان</span>
-                </div>
+                    <span class="product-price">۱۲۰,۰۰۰ تومان</span>
+                </article>
 
-                <!-- هفتمی -->
-                 <div class="menu-card" data-category="hot">
+
+                <article class="menu-card" data-category="hot">
                     <div class="product-info">
                         <h3>چای سیاه ایرانی</h3>
-
-                        <p>
-                            چای برگ لاهیجان دم کشیده در قوری
-                        </p>
+                        <p>چای برگ لاهیجان دم‌کشیده در قوری</p>
                     </div>
-                    <span class="product-price">85,000 تومان</span>
-                 </div>
+                    <span class="product-price">۸۵,۰۰۰ تومان</span>
+                </article>
 
-                 <!-- هشتمی -->
 
-                 <div class="menu-card" data-category="cold">
+                <article class="menu-card" data-category="cold">
                     <div class="product-info">
                         <h3>کولد برو</h3>
-
-                        <p>
-                            قهوه دم‌سرد با نت شکلات تلخ و مرکبات
-                        </p>
+                        <p>قهوه دم‌سرد با نت شکلات تلخ و مرکبات</p>
                     </div>
-                    <span class="product-price">165,000 تومان</span>
-                 </div>
+                    <span class="product-price">۱۶۵,۰۰۰ تومان</span>
+                </article>
 
-                 <!-- نهمی -->
 
-                 <div class="menu-card" data-category="cold">
+                <article class="menu-card" data-category="cold">
                     <div class="product-info">
-                        <h3>لیمو ناد نعنا</h3>
-                        <p>
-                            آب لیموی تازه، نعنا و آب گازدار
-                        </p>
+                        <h3>لیموناد نعنا</h3>
+                        <p>آب‌لیموی تازه، نعنا و آب گازدار</p>
                     </div>
-                    <span class="product-price">135,000 تومان</span>
-                 </div>
+                    <span class="product-price">۱۳۵,۰۰۰ تومان</span>
+                </article>
 
-                 <!-- دهمی -->
 
-                 <div class="menu-card" data-category="dessert">
+                <article class="menu-card" data-category="dessert">
                     <div class="product-info">
-                        <h3>آفو گاتو</h3>
-
-                        <p>
-                            بستنی وانیلی با یک شات اسپرسوی تازه
-                        </p>
+                        <h3>آفوگاتو</h3>
+                        <p>بستنی وانیلی با یک شات اسپرسوی تازه</p>
                     </div>
-                    <span class="product-price">165,000 تومان</span>
-                 </div>
+                    <span class="product-price">۱۶۵,۰۰۰ تومان</span>
+                </article>
 
-                 <!-- یازدهمی -->
 
-                 <div class="menu-card" data-category="dessert">
+                <article class="menu-card" data-category="dessert">
                     <div class="product-info">
                         <h3>پاناکوتای وانیل</h3>
-                        <p>
-                            خامه و وانیل طبیعی با کمپوت فصل
-                        </p>
+                        <p>خامه و وانیل طبیعی با کمپوت فصل</p>
                     </div>
-                    <span class="product-price">175,000 تومان</span>
-                 </div>
-                 <!-- دوازدهمی/ -->
+                    <span class="product-price">۱۷۵,۰۰۰ تومان</span>
+                </article>
 
-                 <div class="menu-card" data-category="cake">
+
+                <article class="menu-card" data-category="cake">
                     <div class="product-info">
-                        <h3>کیک هویچ و گردو</h3>
-                        <p>
-                            کیک خانگی دارچینی با روکش پنیر خامه‌ای
-                        </p>
+                        <h3>کیک هویج و گردو</h3>
+                        <p>کیک خانگی دارچینی با روکش پنیر خامه‌ای</p>
                     </div>
-                    <span class="product-price">180,000 تومان</span>
-                 </div>
+                    <span class="product-price">۱۸۰,۰۰۰ تومان</span>
+                </article>
 
-                 <!-- سیزده همیشگی -->
 
-                 <div class="menu-card" data-category="breakfast">
+                <article class="menu-card" data-category="breakfast">
                     <div class="product-info">
                         <h3>تست آووکادو</h3>
-                        <p>
-                            نان خمیرترش، آووکادو و تخم‌مرغ عسلی
-                        </p>
+                        <p>نان خمیرترش، آووکادو و تخم‌مرغ عسلی</p>
                     </div>
+                    <span class="product-price">۲۶۵,۰۰۰ تومان</span>
+                </article>
 
-                    <span class="product-price">265,000 تومان</span>
-                 </div>
 
-                 <!-- چهار ده همیشگی -->
-
-                 <div class="menu-card" data-category="breakfast">
+                <article class="menu-card" data-category="breakfast">
                     <div class="product-info">
                         <h3>املت ایرانی</h3>
-
-                        <p>
-                            تخم‌مرغ و گوجه‌فرنگی با نان تازه و سبزی
-                        </p>
+                        <p>تخم‌مرغ و گوجه‌فرنگی با نان تازه و سبزی</p>
                     </div>
-                    <span class="product-price">220,000 تومان</span>
-                 </div>
-             </div>
+                    <span class="product-price">۲۲۰,۰۰۰ تومان</span>
+                </article>
+
+            </div>
+
         </section>
 
-        <!-- بخش معرفی کافه آبان -->
 
-   
-        <!-- بخش یک نگاه به آبان
-          -->
+        <!-- درباره ما -->
         <section class="about-section" id="about">
 
             <div class="about-content">
 
+                <div class="about-image">
+                    <img src="./images/about.jpg"
+                        alt="فضای داخلی کافه آبان"
+                        loading="lazy">
+                </div>
 
-                <!-- تصویر کافه -->
-                 <div class="about-image">
-                    <img src="./images/about.jpg" alt="فضای داخلی کافه ابان">
-                 </div>
+                <div class="about-text">
 
-                 <!-- متن معرفی کافه آبان -->
+                    <span class="about-label">
+                        درباره ما • داستان ما
+                    </span>
 
-                 <div class="about-text">
-
-                    <span class="about-label">درباره ما • داستان ما</span>
-
-                    <h2>آبان،جایی برای مکث</h2>
+                    <h2>آبان، جایی برای مکث</h2>
 
                     <p>
-                         آبان از یک عادت ساده شروع شد؛ چند دقیقه مکث با یک فنجان قهوه خوب.
-                         دلمان می‌خواست در شلوغی روزمره، جایی باشد که بتوان آرام نشست،
-                         کتابی باز کرد یا بی‌عجله با دوستی گپ زد.
+                        آبان از یک عادت ساده شروع شد؛ چند دقیقه مکث با یک فنجان قهوه خوب.
+                        دلمان می‌خواست در شلوغی روزمره، جایی باشد که بتوان آرام نشست،
+                        کتابی باز کرد یا بی‌عجله با دوستی گپ زد.
                     </p>
 
                     <p>
                         اینجا هر فنجان با عشق آماده می‌شود و هر گوشه از کافه
-                         برای ساختن لحظه‌هایی آرام و دلنشین طراحی شده است.
+                        برای ساختن لحظه‌هایی آرام و دلنشین طراحی شده است.
                     </p>
-
-                    <!-- ویژگی های کافه -->
 
                     <div class="about-features">
                         <span>◉ دمای مناسب</span>
-
                         <span>☼ نور طبیعی و فضای آرام</span>
-
                     </div>
-                 </div>
+
+                </div>
+
             </div>
+
         </section>
 
-        <section class="section">
+
+        <!-- گالری تصاویر -->
+        <section class="section" id="gallery">
 
             <div class="gallery-header">
 
                 <span class="gallery-label">
-                    قاب  های آبان
+                    قاب‌های آبان
                 </span>
 
                 <h2>یک نگاه به آبان</h2>
@@ -547,58 +534,59 @@
                 <p>
                     از بار قهوه تا میز کنار پنجره؛ چند قاب از حال‌وهوای کافه.
                 </p>
+
             </div>
 
-            <!-- کارت های محصولات -->
 
             <div class="gallery-grid">
-                
-                <div class="card">
-                    <img src="./images/cheesecake.jpg" alt="چیز کیک">
-                </div>
-
-                <!-- محصول دوم -->
 
                 <div class="card">
-                    <img src="./images/prep.jpg" alt="آماده‌سازی قهوه در کافه آبان">
+                    <img src="./images/cheesecake.jpg"
+                        alt="چیزکیک کافه آبان"
+                        loading="lazy">
                 </div>
-
-                <!-- محصول سوم -->
 
                 <div class="card">
-                    <img src="./images/about.jpg" alt="درباره ما">
+                    <img src="./images/prep.jpg"
+                        alt="آماده‌سازی قهوه در کافه آبان"
+                        loading="lazy">
                 </div>
-
-                <!-- محصول چهارم -->
 
                 <div class="card">
-                    <img src="./images/latte.jpg" alt="لاته">
+                    <img src="./images/about.jpg"
+                        alt="فضای داخلی کافه آبان"
+                        loading="lazy">
                 </div>
-
-                <!-- محصول پنجم -->
 
                 <div class="card">
-                    <img src="./images/hero.jpg" alt="نمایی از محیط کافه">
+                    <img src="./images/latte.jpg"
+                        alt="لاته"
+                        loading="lazy">
                 </div>
-
-                <!-- محصول ششم -->
 
                 <div class="card">
-                    <img src="./images/barista.jpg" alt="باریستا در حال آماده‌سازی قهوه">
+                    <img src="./images/hero.jpg"
+                        alt="نمایی از محیط کافه"
+                        loading="lazy">
                 </div>
+
+                <div class="card">
+                    <img src="./images/barista.jpg"
+                        alt="باریستا در حال آماده‌سازی قهوه"
+                        loading="lazy">
+                </div>
+
             </div>
-
 
         </section>
 
-        <!-- بخش درخاست رزرو میز -->
-        <section class="reservation-section" id="reservation">
 
+        <!-- رزرو میز -->
+        <section class="reservation-section" id="reservation">
 
             <div class="reservation-container">
 
-                <!-- اطلاعات و توضیحات رزرو؟ -->
-                 <div class="reservation-info">
+                <div class="reservation-info">
 
                     <span class="reservation-badge">
                         مهمان آبان باشید
@@ -607,44 +595,41 @@
                     <h2>میز برای شما</h2>
 
                     <p>
-                           برای یک دورهمی صمیمانه، قرار دوستانه
-                             یا یک روز خاص، میز دلخواهتان را
-                             انتخاب کنید.
+                        برای یک دورهمی صمیمانه، قرار دوستانه
+                        یا یک روز خاص، میز دلخواهتان را
+                        انتخاب کنید.
                     </p>
-
-                    <!-- ساعت پذیرایی -->
 
                     <div class="reservation-time">
 
                         <span class="time-icon">◷</span>
 
                         <div>
-                            <h4>ساعت پذیزایی</h4>
-                             <p>هر روز، از ۹ صبح تا ۱۲ شب</p>
+                            <h4>ساعت پذیرایی</h4>
+                            <p>هر روز، از ۹ صبح تا ۱۲ شب</p>
                         </div>
 
                     </div>
 
-                 </div>
+                </div>
 
-                 <!-- فرم درخاست رزرو -->
 
-                 <div class="reservation-form">
+                <!-- فرم رزرو -->
+                <div class="reservation-form">
 
                     <div class="form-header">
 
-                        <h3>درخاست رزرو میز</h3>
+                        <h3>درخواست رزرو میز</h3>
 
                         <p>
-                                   ساعت‌ها و وقت دلخواه خود را انتخاب کنید.
-                                     اطلاعات ارسال شده بررسی می‌شوند.
+                            ساعت و زمان دلخواه خود را انتخاب کنید.
+                            اطلاعات ارسال‌شده بررسی می‌شوند.
                         </p>
 
                     </div>
 
-                    <form action="#" method="post">
 
-                        <!-- ردیف اول نام و شماره تماس -->
+                    <form action="#" method="post" id="reservationForm">
 
                         <div class="form-row">
 
@@ -654,15 +639,16 @@
                                     نام و نام خانوادگی
                                 </label>
 
-                                <input 
-
-                                type="text"
-                                id="full-name"
-                                placeholder="مثلا علی رضایی"
-
-                                >
+                                <input
+                                    type="text"
+                                    id="full-name"
+                                    name="fullName"
+                                    placeholder="مثلاً علی رضایی"
+                                    autocomplete="name"
+                                    required>
 
                             </div>
+
 
                             <div class="form-group">
 
@@ -670,18 +656,21 @@
                                     شماره تماس
                                 </label>
 
-                                <input 
-                                type="text"
-                                id="phone"
-                                placeholder="۰۹۱۲۱۲۳۴۵۶۷"
+                                <input
+                                    type="tel"
+                                    id="phone"
+                                    name="phone"
+                                    placeholder="مثلاً 09121234567"
+                                    autocomplete="tel"
+                                    inputmode="tel"
+                                    required>
 
-                                >
                             </div>
 
                         </div>
 
-                        <!-- ردیف دوم تاریخ و ساعت -->
-                         <div class="form-row">
+
+                        <div class="form-row">
 
                             <div class="form-group">
 
@@ -689,306 +678,288 @@
                                     تاریخ رزرو
                                 </label>
 
-                                <select id="reserve-date">
+                                <select
+                                    id="reserve-date"
+                                    name="reserveDate"
+                                    required>
+
                                     <option value="">
                                         انتخاب تاریخ
                                     </option>
+
                                 </select>
+
                             </div>
 
+
                             <div class="form-group">
+
                                 <label for="reserve-time">
                                     ساعت رزرو
                                 </label>
 
-                                <select  id="reserve-time">
+                                <select
+                                    id="reserve-time"
+                                    name="reserveTime"
+                                    required>
+
                                     <option value="">
                                         انتخاب ساعت
                                     </option>
+
                                 </select>
+
                             </div>
-
-                         </div>
-
-                         <!-- تعداد نفرات -->
-
-                         <div class="form-group">
-
-                            <label for="guests">
-                                تعدادنفرات
-                            </label>
-
-                            <select id="guests">
-                                <option value="">
-                                    انتخاب تعداد
-                                </option>
-
-                                <option value="1">1 نفر</option>
-                                <option value="2">2 نفر</option>
-                                <option value="3">3 نفر</option>
-                                <option value="4">4 نفر</option>
-                                <option value="5">5 نفر</option>
-                                <option value="6">6 نفر</option>
-
-                            </select>
-
-                         </div>
-
-                         <!-- توضیحات اختیاری -->
-
-                         <div class="form-group">
-
-                            <label for="description">
-                                (اختیاری) توضیحات
-                            </label>
-
-                            <textarea
-
-                                    id="description"
-                                    placeholder="مثلاً اگر میز کنار پنجره را ترجیح می‌دهید..."
-
-                            ></textarea>
-
-                         </div>
-
-                         <!-- دکمه ثبت درخاست -->
-                        <button type="submit" class="reservation-btn">
-                                     ثبت درخواست رزرو
-                                    <span>▦</span>
-                        </button>
-                        
-                    </form>
-
-                 </div>
-
-            </div>
-        </section>
-
-        <!-- بخش راه های ارتباطی کافه آبان -->
-
-        <section class="contact-section" id="contact">
-
-            <!-- عنوان بخش -->
-
-                <div class="contact-header">
-
-                    <span class="contact-badge">راه‌های ارتباط</span>
-
-                    <h2>ابان همین نزدیکی</h2>
-
-                    <p>
-                        نشانی،ساعت کاری و راه های ارتباطی با کافه.
-                    </p>
-
-                     
-                </div>
-
-                <!-- کارت های اطلاعات تماس -->
-
-                <div class="contact-cards">
-
-                    <!-- کارت ادرس کافه -->
-
-                    <div class="contact-card">
-                         <div class="contact-icon">📍</div>
-
-                        <h3>آدرس کافه</h3>
-
-                        <p>
-                                        تهران، خیابان کریم‌خان زند، خیابان استاد نجات‌اللهی، پلاک ۲۸
-                        </p>
-
-                        <a href="#">مسیریابی ←</a>
-                        
-
-                    </div>
-
-                    <!-- کارت شماره تماس -->
-
-                    <div class="contact-card">
-                        <div class="contact-icon">📞</div>
-
-                        <h3>شماره تماس</h3>
-
-                       <p>۰۲۱-۴۴۳۰</p>
-
-                       <a href="tel:0214430">تماس تلفنی ←</a>
-                    </div>
-
-                    <!-- کارت ساعت کاری -->
-
-                    
-                    <div class="contact-card">
-                        <div class="contact-icon">⏰</div>
-
-                        <h3>ساعت کاری</h3>
-
-                        <p>هر روز، از ۹ صبح تا ۱۲ شب</p>
-
-                        <a href="#">مشاهده زمان‌های رزرو ←</a>
-
-                    </div>
-
-                    <!-- کارت انیستا گرام -->
-
-            
-                        <div class="contact-card">
-
-                            <div class="contact-icon">◎</div>
-
-                            <h3>انیستا گرام</h3>
-
-                            <p>عکس ها و تازه های کافه ابان</p>
-
-                             <a href="#">دیدن صفحه ←</a>
 
                         </div>
 
-                        <!-- توضیحات پایانی بخش ارتباط -->
-                        <p class="contact-note">
-                                 اطلاعات تماس برای این نسخه نمایشی نمونه است.
-                        </p>
+
+                        <div class="form-group">
+
+                            <label for="guests">
+                                تعداد نفرات
+                            </label>
+
+                            <select id="guests" name="guests" required>
+
+                                <option value="">انتخاب تعداد</option>
+                                <option value="1">۱ نفر</option>
+                                <option value="2">۲ نفر</option>
+                                <option value="3">۳ نفر</option>
+                                <option value="4">۴ نفر</option>
+                                <option value="5">۵ نفر</option>
+                                <option value="6">۶ نفر</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="description">
+                                توضیحات (اختیاری)
+                            </label>
+
+                            <textarea
+                                id="description"
+                                name="description"
+                                rows="4"
+                                placeholder="مثلاً اگر میز کنار پنجره را ترجیح می‌دهید..."></textarea>
+
+                        </div>
+
+
+                        <button type="submit" class="reservation-btn">
+                            ثبت درخواست رزرو
+                            <span>▦</span>
+                        </button>
+
+                    </form>
 
                 </div>
 
+            </div>
 
         </section>
 
 
-    </main>
+        <!-- تماس با ما -->
+        <section class="contact-section" id="contact">
 
-    <!-- بخش اصلی فوتر سایت -->
-    <footer class="footer">
+            <div class="contact-header">
 
+                <span class="contact-badge">
+                    راه‌های ارتباط
+                </span>
 
-        <!-- محتوای سه ستونه فوتر -->
-         <div class="footer-container">
+                <h2>آبان همین نزدیکی است</h2>
 
-            <!-- ستون اول معرفی کافه -->
-            <div class="footer-about">
-
-                <!-- لوگوی نام کافه -->
-                 <div class="footer-logo">
-                    <span>☕</span>
-                    <h3>کافه آبان</h3>
-                 </div>
-
-                 <p>
-                    قهوه تازه، شیرینی خانگی و گوشه‌ای آرام
-                     در خیابان کریمخان تهران
-                 </p>
+                <p>
+                    نشانی، ساعت کاری و راه‌های ارتباطی با کافه.
+                </p>
 
             </div>
 
-            <!-- لینک های دسترسی -->
-             <div class="footer-links">
+
+            <div class="contact-cards">
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">📍</div>
+
+                    <h3>آدرس کافه</h3>
+
+                    <p>
+                        تهران، خیابان کریم‌خان زند،
+                        خیابان استاد نجات‌اللهی، پلاک ۲۸
+                    </p>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=خیابان+استاد+نجات+اللهی+پلاک+۲۸+تهران"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        مسیریابی ←
+                    </a>
+
+                </div>
+
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">📞</div>
+
+                    <h3>شماره تماس</h3>
+
+                    <p>۰۲۱-۴۴۳۰</p>
+
+                    <a href="tel:0214430">
+                        تماس تلفنی ←
+                    </a>
+
+                </div>
+
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">⏰</div>
+
+                    <h3>ساعت کاری</h3>
+
+                    <p>هر روز، از ۹ صبح تا ۱۲ شب</p>
+
+                    <a href="#reservation">
+                        مشاهده زمان‌های رزرو ←
+                    </a>
+
+                </div>
+
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">◎</div>
+
+                    <h3>اینستاگرام</h3>
+
+                    <p>عکس‌ها و تازه‌های کافه آبان</p>
+
+                    <a href="#">
+                        دیدن صفحه ←
+                    </a>
+
+                </div>
+
+
+                <p class="contact-note">
+                    اطلاعات تماس و نشانی این نسخه نمایشی، نمونه هستند.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- فوتر سایت -->
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-about">
+
+                <div class="footer-logo">
+                    <span>☕</span>
+                    <h3>کافه آبان</h3>
+                </div>
+
+                <p>
+                    قهوه تازه، شیرینی خانگی و گوشه‌ای آرام
+                    در خیابان کریم‌خان تهران
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
 
                 <h3>دسترسی سریع</h3>
 
-                <!-- فهرست لینک های سایت -->
-                 <ul>
+                <ul>
                     <li><a href="#home">صفحه اصلی</a></li>
                     <li><a href="#menu">منوی کافه</a></li>
                     <li><a href="#about">درباره ما</a></li>
                     <li><a href="#gallery">گالری تصاویر</a></li>
                     <li><a href="#reservation">رزرو میز</a></li>
+                </ul>
 
-                 </ul>
-             </div>
+            </div>
 
-             <!-- ستون سوم اطلاعت تماس -->
 
-             <div class="footer-contact">
+            <div class="footer-contact">
 
-                <h3>ارتباط  با آبان</h3>
+                <h3>ارتباط با آبان</h3>
 
-                <!-- ادرس کافه -->
-                 
                 <p>
-                    تهران، خیابان کریمخان زند،
-                خیابان استاد نجات‌اللهی، پلاک ۲۸
+                    تهران، خیابان کریم‌خان زند،
+                    خیابان استاد نجات‌اللهی، پلاک ۲۸
                 </p>
 
-                <!-- شماره تماس قابل کلیک -->
-
                 <div class="footer-phone">
-
                     <a href="tel:+982188342360">
                         ۰۲۱ ۸۸۳۴ ۲۳۶۰
                     </a>
                 </div>
 
-                <!-- لینک شبکه اجتماعی -->
-
-
                 <div class="footer-social">
-
-                    <a href="#" aria-label="انیستا گرام">
-                       ◎
+                    <a href="#" aria-label="اینستاگرام">
+                        ◎
                     </a>
                 </div>
 
+            </div>
 
-             </div>
-            
+        </div>
 
-         </div>
-
-         <!-- نوار پایینی فوتر -->
 
         <div class="footer-bottom">
 
-
-              <p>
-                © 2024 کافه آبان. تمامی حقوق محفوظ است.
+            <p>
+                © ۲۰۲۶ کافه آبان. تمامی حقوق محفوظ است.
             </p>
+
         </div>
 
-        <!-- دکمه باز گشت به بالا -->
 
-            <a href="#home" class="back-to-top" aria-label="بازگشت به بالا">
-                ↑
-            </a>
-
-          
+        <a href="#home" class="back-to-top" aria-label="بازگشت به بالا">
+            ↑
+        </a>
 
     </footer>
 
 
-
-
-
-
-
-
-
-
-
     <!-- پنجره نمایش تصویر بزرگ -->
+    <div class="lightbox"
+        id="lightbox"
+        role="dialog"
+        aria-modal="true"
+        aria-label="نمایش تصویر بزرگ"
+        aria-hidden="true">
 
-<div class="lightbox" id="lightbox">
+        <button class="lightbox-close"
+            id="lightboxClose"
+            type="button"
+            aria-label="بستن تصویر">
+            &times;
+        </button>
 
-    <!-- دکمه بستن تصویر -->
-    <button class="lightbox-close" id="lightboxClose">
-        &times;
-    </button>
+        <img src=""
+            alt="تصویر بزرگ گالری"
+            id="lightboxImage">
 
-    <!-- تصویر بزرگ -->
-    <img src="" alt="تصویر بزرگ گالری" id="lightboxImage">
-
-</div>
-
-
-
+    </div>
 
 
     <script src="./script.js"></script>
-
-</body>
-
-
-
-</html>
 
 </body>
 </html>

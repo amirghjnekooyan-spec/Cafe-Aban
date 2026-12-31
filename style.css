@@ -1,5 +1,7 @@
 
-/* تنظیمات اولیه سایت */
+/* ==============================
+   تنظیمات اولیه سایت
+============================== */
 
 * {
     margin: 0;
@@ -9,13 +11,15 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
 body {
-    font-family: 'Vazirmatn', sans-serif;
+    font-family: "Vazirmatn", sans-serif;
     direction: rtl;
     background-color: #ffffff;
     color: #24485b;
+    overflow-x: hidden;
 }
 
 a {
@@ -27,7 +31,16 @@ ul {
     list-style: none;
 }
 
-/* طراحی هدر سایت */
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+/* ==============================
+   هدر و منوی اصلی
+============================== */
 
 .site-header {
     width: 100%;
@@ -42,16 +55,13 @@ ul {
     z-index: 1000;
 }
 
-/* تنظیمات منوی اصلی */
-
 .navbar {
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 20px;
 }
-
-/* طراحی لوگوی کافه آبان */
 
 .logo {
     display: flex;
@@ -69,19 +79,33 @@ ul {
     object-fit: contain;
 }
 
-/* طراحی گزینه های منو */
-
 .nav-menu {
     display: flex;
     align-items: center;
-    gap: 32px;
+    gap: 25px;
 }
 
-/* دکمه منوی موبایل */
+.nav-menu li a {
+    font-size: 14px;
+    font-weight: 500;
+    color: #24485b;
+    transition: color 0.3s ease;
+}
+
+.nav-menu li a:hover,
+.nav-menu li a.active {
+    color: #c58b5b;
+}
+
+.nav-menu li a.active {
+    font-weight: 700;
+}
+
 .menu-toggle {
-    display: none; /* در حالت دسکتاپ مخفی باشد */
+    display: none;
     flex-direction: column;
     justify-content: center;
+    align-items: center;
     gap: 6px;
     width: 42px;
     height: 42px;
@@ -90,80 +114,27 @@ ul {
     cursor: pointer;
 }
 
-/* خط‌های داخل دکمه همبرگری */
 .menu-toggle span {
     width: 26px;
     height: 3px;
     background-color: #263e35;
     border-radius: 5px;
+    transition: 0.3s;
 }
-
-/* تنظیمات منو در موبایل */
-@media (max-width: 768px) {
-
-    .navbar {
-        position: relative;
-    }
-
-    .menu-toggle {
-        display: flex;
-    }
-
-    .nav-menu {
-        display: none;
-        position: absolute;
-        top: 100%;
-        right: 0;
-        width: 100%;
-        flex-direction: column;
-        align-items: center;
-        gap: 20px;
-        padding: 25px 0;
-        background-color: #ffffff;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-        z-index: 1000;
-    }
-
-    .nav-menu.active {
-        display: flex;
-    }
-}
-
-.nav-menu li a {
-    font-size: 15px;
-    font-weight: 500;
-    color: #24485b;
-    transition: color 0.3s ease;
-}
-
-/* افکت حرکت موس روی منو */
-
-.nav-menu li a:hover {
-    color: #c58b5b;
-}
-
-/* رنگ گزینه فعال منو */
-
-.nav-menu li a.active {
-    color: #c58b5b;
-    font-weight: 700;
-}
-
-/* طراحی دکمه رزرو */
 
 .reservation-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background-color: #24485b;
     color: #ffffff;
-    padding: 12px 28px;
+    padding: 12px 25px;
     border-radius: 8px;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
-    transition: all 0.3s ease;
-    display: inline-block;
     white-space: nowrap;
+    transition: all 0.3s ease;
 }
-
-/* افکت حرکت موس روی دکمه رزرو */
 
 .reservation-btn:hover {
     background-color: #c58b5b;
@@ -172,39 +143,9 @@ ul {
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
 }
 
-/* تنظیمات نمایش در موبایل */
-
-@media (max-width: 768px) {
-
-    .site-header {
-        padding: 15px 5%;
-    }
-
-    .navbar {
-        flex-wrap: wrap;
-        gap: 20px;
-    }
-
-    .logo {
-        font-size: 20px;
-    }
-
-    .nav-menu {
-        width: 100%;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 15px;
-    }
-
-    .nav-menu li a {
-        font-size: 13px;
-    }
-
-    .reservation-btn {
-        padding: 10px 18px;
-        font-size: 13px;
-    }
-}
+/* ==============================
+   بخش اصلی سایت - Hero
+============================== */
 
 .hero {
     display: flex;
@@ -219,6 +160,8 @@ ul {
 .hero-content {
     flex: 1;
     max-width: 500px;
+    direction: rtl;
+    text-align: right;
 }
 
 .hero-badge {
@@ -250,158 +193,109 @@ ul {
     display: flex;
     align-items: center;
     gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 8px;
+    text-align: center;
+    transition: 0.3s ease;
 }
 
 .btn-primary {
-    display: inline-block;
     background-color: #244b5d;
-    color: wheat;
-    padding: 13px 25px;
-    border-radius: 8px;
-    text-decoration: none;
-     transition: 0.3s;
+    color: #ffffff;
 }
 
-/* افکت هاور دکمه مشاهده منو */
 .btn-primary:hover {
-    background-color: #376b82; /* تغییر رنگ پس‌زمینه هنگام رفتن موس روی دکمه */
+    background-color: #376b82;
 }
 
 .btn-secondary {
-    display: inline-block;
-    background-color: wheat;
+    background-color: #ffffff;
     color: #244b5d;
-    padding: 13px 25px;
     border: 1px solid #cbdde5;
-    border-radius: 8px;
-    text-decoration: none;
-    transition: 0.3s;
-    
 }
 
-/* افکت هاور دکمه رزرو میز */
 .btn-secondary:hover {
-    background-color: #dceff6; /* تغییر رنگ پس‌زمینه هنگام رفتن موس روی دکمه */
+    background-color: #dceff6;
 }
 
 .hero-image {
     flex: 1;
     max-width: 520px;
+    width: 100%;
 }
 
 .hero-image img {
-    width: 85%;
-    height: 450px; /* ارتفاع بیشتر برای متعادل شدن کادر */
+    width: 100%;
+    height: 450px;
     object-fit: cover;
     border-radius: 20px;
+    display: block;
+    box-shadow: 0 15px 35px rgba(36, 75, 93, 0.12);
 }
 
-.hero-image img {
-    box-shadow: 0 15px 35px rgba(36, 75, 93, 0.12); /* سایه ملایم اطراف عکس */
-}
+/* ==============================
+   اطلاعات کافه
+============================== */
 
-@media (max_width:768px){
-    .hero {
-        flex-direction: column;
-        padding: 45px 6%;
-        gap: 30px;
-    }
-}
-
-.hero-content h1 {
-        font-size: 32px; /* کوچک‌تر شدن تیتر در موبایل */
-        line-height: 1.6; /* تنظیم فاصله خطوط */
-}
-
-.hero-image {
-        width: 100%; /* عکس تمام عرض صفحه را بگیرد */
-        max-width: 100%; /* محدودیت عرض عکس در موبایل */
- }
-
-.hero-image img {
-        height: 280px; /* کاهش ارتفاع عکس در موبایل */
-}
-
-.hero-buttons {
-        flex-wrap: wrap; /* اگر فضا کم بود، دکمه‌ها به خط بعد بروند */
-        gap: 10px; /* فاصله بین دکمه‌ها */
-}
-
-.hero-buttons a {
-        text-align: center; /* وسط‌چین شدن متن دکمه‌ها */
-}
-
-/* نوار اطلاعات کافه */
 .hero-info {
-    display: flex; /* چیدمان افقی */
-    flex-direction: row; /* قرارگیری کنار هم */
+    display: flex;
     align-items: center;
     justify-content: space-around;
-
     direction: rtl;
     width: 100%;
-    box-sizing: border-box;
-
     background-color: #f0f9fc;
     padding: 22px 40px;
     min-height: 100px;
 }
 
-/* هر آیتم اطلاعات */
 .info-item {
     display: grid;
     grid-template-columns: 42px auto;
     grid-template-rows: auto auto;
-
     align-items: center;
     column-gap: 12px;
-
     padding: 0 25px;
     text-align: right;
 }
 
-/* خط بین اطلاعات */
 .info-item:not(:last-child) {
     border-left: 1px solid #d6e5ea;
 }
 
-/* عنوان */
 .info-item span {
     grid-column: 2;
     grid-row: 1;
-
     font-size: 14px;
     font-weight: 700;
     color: #294d60;
     margin-bottom: 3px;
 }
 
-/* توضیحات */
 .info-item p {
     grid-column: 2;
     grid-row: 2;
-
     font-size: 12px;
     color: #71838b;
     margin: 0;
 }
 
-/* کادر آیکون */
 .info-item::before {
     grid-column: 1;
     grid-row: 1 / 3;
-
     width: 36px;
     height: 36px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     background-color: #ffffff;
     border: 1px solid #edf1f3;
     border-radius: 9px;
-
     font-size: 19px;
     color: #34566a;
 }
@@ -418,39 +312,40 @@ ul {
     content: "⌖";
 }
 
-/* تبلت */
-@media screen and (max-width: 992px) {
+/* ==============================
+   محصولات محبوب آبان
+============================== */
 
-    .hero-info {
-        padding: 20px 10px;
-    }
-
-    .info-item {
-        padding: 0 12px;
-        column-gap: 8px;
-    }
-
+.popular-section {
+    padding: 80px 8%;
+    background-color: #ffffff;
 }
 
-/* موبایل */
-@media screen and (max-width: 600px) {
+.section-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
 
-    .hero-info {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 12px 20px;
-    }
+.section-badge {
+    display: inline-block;
+    background-color: #e8f4f8;
+    color: #43849a;
+    padding: 8px 18px;
+    border-radius: 25px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
 
-    .info-item {
-        padding: 15px 5px;
-        border-left: none !important;
-        border-bottom: 1px solid #d6e5ea;
-    }
+.section-header h2 {
+    font-size: 32px;
+    color: #244b5d;
+    margin-bottom: 12px;
+}
 
-    .info-item:last-child {
-        border-bottom: none;
-    }
-
+.section-header p {
+    color: #71838b;
+    font-size: 14px;
+    line-height: 2;
 }
 
 .popular-products {
@@ -458,23 +353,6 @@ ul {
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
     margin-top: 35px;
-
-}
-
-
-/* نمایش محصولات در تبلت */
-@media (max-width: 992px) {
-    .popular-products {
-        grid-template-columns: repeat(2, 1fr); /* دو ستون مساوی */
-    }
-}
-
-/* نمایش محصولات در موبایل */
-@media (max-width: 576px) {
-    .popular-products {
-        grid-template-columns: 1fr; /* یک ستون */
-        gap: 20px; /* فاصله بین کارت ها */
-    }
 }
 
 .product-card {
@@ -484,6 +362,11 @@ ul {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
     transition: all 0.3s ease;
     border: 1px solid #e8f0f3;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(36, 75, 93, 0.10);
 }
 
 .product-card img {
@@ -506,37 +389,39 @@ ul {
     border-radius: 20px;
     font-size: 12px;
     margin-bottom: 12px;
-
-
 }
 
-/* طراحی بخش قیمت محصولات */
-.product-price {
-    border-top: 1px solid #e8f0f3; /* خط جداکننده قیمت */
-    margin-top: 18px; /* فاصله از توضیحات */
-    padding-top: 15px; /* فاصله قیمت از خط */
-    display: flex; /* چیدمان انعطاف پذیر */
-    justify-content: flex-start; /* قرارگیری قیمت در سمت راست */
-    color: #294c5b; /* رنگ نوشته قیمت */
-    font-size: 15px; /* اندازه قیمت */
-    font-weight: 700; /* ضخامت نوشته */
+.product-info h3 {
+    color: #24465b;
+    font-size: 17px;
+    margin-bottom: 8px;
 }
 
-
-/* وسط چین کردن عنوان بخش محبوب های آبان */
-.section-header {
-    text-align: center; /* قرار دادن تمام نوشته ها در وسط */
-    margin-bottom: 35px; /* فاصله از کارت های محصولات */
+.product-info p {
+    color: #71818c;
+    font-size: 14px;
+    line-height: 1.8;
 }
 
-/* بخش اصلی منوی کافه */
+.product-card .product-price {
+    border-top: 1px solid #e8f0f3;
+    margin-top: 18px;
+    padding-top: 15px;
+    color: #294c5b;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* ==============================
+   منوی محصولات
+============================== */
+
 .menu-section {
     padding: 80px 10%;
     background-color: #f2fafc;
     direction: rtl;
 }
 
-/* عنوان بخش منو */
 .menu-header {
     text-align: center;
     margin-bottom: 48px;
@@ -564,66 +449,15 @@ ul {
     line-height: 2;
 }
 
-/* چیدمان محصولات منو */
-.menu-products {
-    display: grid; /* استفاده از سیستم شبکه‌ای */
-    grid-template-columns: repeat(2, 1fr); /* ساخت دو ستون مساوی */
-    gap: 14px; /* فاصله بین کارت‌ها */
-    direction: rtl; /* شروع چیدمان از سمت راست */
-}
-
-/* کارت هر محصول */
-.menu-card {
-    display: flex; /* قرار گرفتن اطلاعات و قیمت کنار هم */
-    justify-content: space-between; /* فاصله بین اطلاعات و قیمت */
-    align-items: center; /* تراز عمودی محتوا */
-    background-color: #ffffff;
-    padding: 22px 20px;
-    border: 1px solid #e5edf1;
-    border-radius: 15px;
-    min-height: 96px;
-    transition: 0.3s ease;
-}
-
-/* اطلاعات محصول */
-.product-info h3 {
-    color: #24465b;
-    font-size: 17px;
-    margin-bottom: 8px;
-}
-
-.product-info p {
-    color: #71818c;
-    font-size: 14px;
-    line-height: 1.8;
-}
-
-/* قیمت محصول */
-.product-price {
-    color: #24465b;
-    font-size: 14px;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-/* افکت هاور کارت */
-.menu-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(36, 70, 91, 0.08);
-    border-color: #c5e1ef;
-}
-
-/* بخش دسته بندی محصولات */
 .menu-filters {
-    display: flex; /* قرار گرفتن دکمه ها کنار هم */
-    justify-content: center; /* قرار گرفتن دکمه ها در وسط */
+    display: flex;
+    justify-content: center;
     align-items: center;
-    flex-wrap: wrap; /* رفتن دکمه ها به خط بعد در صفحات کوچک */
-    gap: 10px; /* فاصله بین دکمه ها */
-    margin-bottom: 30px; /* فاصله از کارت محصولات */
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
 }
 
-/* طراحی دکمه های دسته بندی */
 .filter-btn {
     background-color: #ffffff;
     color: #24465b;
@@ -637,63 +471,80 @@ ul {
     transition: 0.3s ease;
 }
 
-/* دکمه انتخاب شده */
 .filter-btn.active {
     background-color: #24465b;
     color: #ffffff;
     border-color: #24465b;
 }
 
-/* افکت هنگام رفتن موس روی دکمه */
 .filter-btn:hover {
     background-color: #dceff7;
     color: #24465b;
     border-color: #c5e1ef;
 }
 
-/* جلوگیری از تغییر رنگ دکمه فعال هنگام هاور */
 .filter-btn.active:hover {
     background-color: #24465b;
     color: #ffffff;
 }
 
-/* ریسپانسیو منوی کافه */
-@media (max-width: 768px) {
-     .menu-section {
-        padding: 55px 5%;
-    }
-
-    .menu-header h2 {
-        font-size: 28px;
-    }
-
-    .menu-header p {
-        font-size: 14px;
-    }
-
-    /* کارت ها در موبایل تک ستونه می شوند */
-    .menu-products {
-        grid-template-columns: 1fr;
-    }
-
-    .menu-card {
-        padding: 18px 15px;
-    }
-
-    .menu-filters {
-        gap: 8px;
-    }
-
-    .filter-btn {
-        padding: 10px 15px;
-        font-size: 13px;
-    }
+.menu-products {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    direction: rtl;
 }
+
+.menu-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background-color: #ffffff;
+    padding: 22px 20px;
+    border: 1px solid #e5edf1;
+    border-radius: 15px;
+    min-height: 96px;
+    transition: 0.3s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(36, 70, 91, 0.08);
+    border-color: #c5e1ef;
+}
+
+.menu-card .product-info {
+    padding: 0;
+    min-width: 0;
+}
+
+.menu-card .product-info h3 {
+    color: #24465b;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.menu-card .product-info p {
+    color: #71818c;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.menu-card .product-price {
+    color: #24465b;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* ==============================
+   درباره کافه
+============================== */
 
 .about-section {
     padding: 100px 8%;
     background-color: #ffffff;
-
 }
 
 .about-content {
@@ -701,6 +552,11 @@ ul {
     align-items: center;
     justify-content: space-between;
     gap: 45px;
+}
+
+.about-image {
+    flex: 1;
+    min-width: 0;
 }
 
 .about-image img {
@@ -711,95 +567,54 @@ ul {
     display: block;
 }
 
-/* بخش متن معرفی کافه */
 .about-text {
-    flex: 1; /* اختصاص فضای مناسب به متن */
-    text-align: right; /* راست‌چین کردن متن */
+    flex: 1;
+    text-align: right;
 }
 
-/* برچسب بالای عنوان */
 .about-label {
-    display: inline-block; /* قرار گرفتن برچسب در اندازه محتوای خودش */
-    background-color: #e2f2f7; /* پس‌زمینه آبی روشن */
-    color: #244b5a; /* رنگ نوشته */
-    padding: 7px 14px; /* فاصله داخلی */
-    border-radius: 20px; /* گرد شدن گوشه‌ها */
-    font-size: 13px; /* اندازه نوشته */
-    margin-bottom: 15px; /* فاصله از عنوان */
+    display: inline-block;
+    background-color: #e2f2f7;
+    color: #244b5a;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 15px;
 }
 
-/* عنوان معرفی */
 .about-text h2 {
-    font-size: 32px; /* اندازه عنوان */
-    color: #244b5a; /* رنگ عنوان */
-    margin-bottom: 20px; /* فاصله از توضیحات */
+    font-size: 32px;
+    color: #244b5a;
+    margin-bottom: 20px;
 }
 
-/* توضیحات معرفی */
 .about-text p {
-    font-size: 15px; /* اندازه متن */
-    line-height: 2.2; /* فاصله بین خطوط */
-    color: #65747a; /* رنگ نوشته */
-    margin-bottom: 18px; /* فاصله بین پاراگراف‌ها */
+    font-size: 15px;
+    line-height: 2.2;
+    color: #65747a;
+    margin-bottom: 18px;
 }
 
-
-/* چیدمان ویژگی‌های کافه */
 .about-features {
-    display: flex; /* قرار گرفتن ویژگی‌ها کنار هم */
-    align-items: center; /* تراز عمودی */
-    gap: 25px; /* فاصله بین ویژگی‌ها */
-    margin-top: 25px; /* فاصله از متن بالایی */
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 25px;
 }
 
-/* طراحی هر ویژگی */
 .about-features span {
-    display: flex; /* تنظیم چیدمان محتوای ویژگی */
-    align-items: center; /* وسط‌چین کردن عمودی */
-    gap: 8px; /* فاصله آیکون و نوشته */
-    color: #526b73; /* رنگ نوشته */
-    font-size: 13px; /* اندازه نوشته */
-    font-weight: 500; /* ضخامت نوشته */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #526b73;
+    font-size: 13px;
+    font-weight: 500;
 }
 
-/* ریسپانسیو بخش معرفی کافه */
-@media (max-width: 768px) {
-
-    .about-section {
-        padding: 55px 5%; /* کاهش فاصله‌های اطراف */
-    }
-
-    .about-content {
-        flex-direction: column; /* قرار گرفتن تصویر و متن زیر هم */
-        gap: 30px; /* فاصله بین تصویر و متن */
-    }
-
-    .about-image {
-        width: 100%; /* تصویر تمام عرض را بگیرد */
-    }
-
-    .about-image img {
-        height: 280px; /* کاهش ارتفاع تصویر */
-    }
-
-    .about-text {
-        width: 100%; /* متن تمام عرض را بگیرد */
-    }
-
-    .about-text h2 {
-        font-size: 26px; /* کوچک‌تر شدن عنوان */
-    }
-
-    .about-text p {
-        font-size: 14px; /* کوچک‌تر شدن توضیحات */
-    }
-
-    .about-features {
-        flex-wrap: wrap; /* انتقال ویژگی‌ها به خط بعد در صورت نیاز */
-        gap: 15px; /* فاصله بین ویژگی‌ها */
-    }
-
-}
+/* ==============================
+   گالری تصاویر
+============================== */
 
 .section {
     width: 100%;
@@ -807,35 +622,33 @@ ul {
     background-color: #ffffff;
 }
 
-/* عنوان بخش گالری */
-
 .gallery-header {
-    text-align: center; /* قرار گرفتن متن در وسط */
-    margin-bottom: 45px; /* فاصله از تصاویر گالری */
+    text-align: center;
+    margin-bottom: 45px;
 }
 
 .gallery-label {
-    display: inline-block; /* نمایش برچسب به صورت یک بلوک کوچک */
-    color: #438a9b; /* رنگ آبی ملایم */
-    font-size: 14px; /* اندازه نوشته */
-    margin-bottom: 12px; /* فاصله از عنوان */
+    display: inline-block;
+    color: #438a9b;
+    font-size: 14px;
+    margin-bottom: 12px;
 }
 
 .gallery-header h2 {
-    font-size: 32px; /* اندازه عنوان */
-    color: #263e35; /* رنگ نوشته */
-    margin-bottom: 15px; /* فاصله از توضیحات */
+    font-size: 32px;
+    color: #263e35;
+    margin-bottom: 15px;
 }
 
 .gallery-header p {
-    font-size: 15px; /* اندازه توضیحات */
-    color: #777777; /* رنگ خاکستری */
-    line-height: 1.8; /* فاصله بین خطوط */
+    font-size: 15px;
+    color: #777777;
+    line-height: 1.8;
 }
 
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
     width: 100%;
 }
@@ -854,79 +667,33 @@ ul {
     object-fit: cover;
     display: block;
     border-radius: 16px;
-}
-
-/* افکت حرکت تصاویر هنگام رفتن موس */
-
-.gallery-grid .card img {
-    transition: transform 0.4s ease; /* حرکت نرم تصویر */
+    transition: transform 0.4s ease;
 }
 
 .gallery-grid .card:hover img {
-    transform: scale(1.05); /* بزرگ شدن تصویر */
-}
-
-/* نمایش گالری در تبلت */
-
-@media (max-width: 992px) {
-
-    .section {
-        padding: 60px 5%; /* کاهش فاصله داخلی */
-    }
-
-    .gallery-grid {
-        grid-template-columns: repeat(2, 1fr); /* دو ستون */
-        gap: 16px; /* کاهش فاصله تصاویر */
-    }
-
-    .gallery-grid .card {
-        height: 230px; /* کاهش ارتفاع تصاویر */
-    }
-}
-
-/* نمایش گالری در موبایل */
-
-@media (max-width: 576px) {
-
-    .section {
-        padding: 45px 5%; /* کاهش فاصله داخلی */
-    }
-
-    .gallery-header h2 {
-        font-size: 25px; /* کوچک‌تر شدن عنوان */
-    }
-
-    .gallery-header p {
-        font-size: 13px; /* کوچک‌تر شدن توضیحات */
-    }
-
-    .gallery-grid {
-        grid-template-columns: 1fr; /* یک ستون */
-        gap: 15px; /* فاصله تصاویر */
-    }
-
-    .gallery-grid .card {
-        height: 240px; /* ارتفاع مناسب موبایل */
-    }
+    transform: scale(1.05);
 }
 
 /* پنجره نمایش تصویر بزرگ */
 
 .lightbox {
-    position: fixed; /* ثابت ماندن روی صفحه */
-    top: 0;
-    left: 0;
+    position: fixed;
+    inset: 0;
     width: 100%;
-    height: 100vh;
-    background-color: rgba(0, 0, 0, 0.85); /* پس‌زمینه تیره */
-    display: none; /* مخفی بودن در حالت عادی */
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: flex;
     justify-content: center;
     align-items: center;
     z-index: 9999;
     padding: 30px;
 }
 
-/* تصویر بزرگ */
+/* هماهنگی با ویژگی hidden در HTML */
+
+.lightbox[hidden] {
+    display: none !important;
+}
 
 .lightbox img {
     max-width: 90%;
@@ -934,8 +701,6 @@ ul {
     object-fit: contain;
     border-radius: 12px;
 }
-
-/* دکمه بستن */
 
 .lightbox-close {
     position: absolute;
@@ -947,6 +712,10 @@ ul {
     font-size: 40px;
     cursor: pointer;
 }
+
+/* ==============================
+   بخش رزرو میز
+============================== */
 
 .reservation-section {
     padding: 100px 8%;
@@ -962,13 +731,12 @@ ul {
     align-items: center;
 }
 
-/* بخش اطلاعات و توضیحات */
-
 .reservation-info {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 25px;
+    min-width: 0;
 }
 
 .reservation-badge {
@@ -1013,6 +781,7 @@ ul {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
 }
 
 .reservation-time span {
@@ -1021,30 +790,21 @@ ul {
     font-weight: 500;
 }
 
-.reservation-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 14px 28px;
-    background-color: #8bbbd3;
-    color: #ffffff;
-    border-radius: 10px;
-    text-decoration: none;
-    font-size: 15px;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
+/* فرم رزرو */
 
-.reservation-btn:hover {
-    background-color: #6fa7c2;
-    transform: translateY(-3px);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+.reservation-form {
+    width: 100%;
+    min-width: 0;
+    background-color: #ffffff;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(36, 75, 93, 0.06);
+    border: 1px solid #e5edf1;
 }
 
 .form-header {
     margin-bottom: 25px;
-    text-align:right ;
+    text-align: right;
 }
 
 .form-header h3 {
@@ -1059,14 +819,12 @@ ul {
     color: #64748b;
     line-height: 1.8;
     margin-top: 8px;
-
 }
 
 .form-row {
     display: flex;
     gap: 12px;
     margin-bottom: 18px;
-
 }
 
 .form-group {
@@ -1074,6 +832,8 @@ ul {
     flex-direction: column;
     gap: 8px;
     margin-bottom: 16px;
+    min-width: 0;
+    flex: 1;
 }
 
 .form-group label {
@@ -1083,7 +843,9 @@ ul {
     margin-bottom: 2px;
 }
 
-.form-group input {
+.form-group input,
+.form-group select,
+.form-group textarea {
     width: 100%;
     padding: 12px 14px;
     border: 1px solid #e2e8f0;
@@ -1095,46 +857,20 @@ ul {
     transition: 0.3s ease;
 }
 
-.form-group input:focus {
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
     border-color: #8bbbd3;
     box-shadow: 0 0 0 3px rgba(139, 187, 211, 0.15);
 }
 
 .form-group select {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    background-color: #ffffff;
-    font-size: 13px;
-    color: #263e35;
     cursor: pointer;
-    outline: none;
-    transition: 0.3s ease;
-}
-
-.form-group select:focus {
-    border-color: #8bbbd3;
-    box-shadow: 0 0 0 3px rgba(139, 187, 211, 0.15);
 }
 
 .form-group textarea {
-    width: 100%;
     min-height: 100px;
-    padding: 12px 14px;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    background-color: #ffffff;
-    font-size: 13px;
-    color: #263e35;
     resize: vertical;
-    outline: none;
-    transition: 0.3s ease;
-}
-
-.form-group textarea:focus {
-    border-color: #8bbbd3;
-    box-shadow: 0 0 0 3px rgba(139, 187, 211, 0.15);
 }
 
 .reservation-form .reservation-btn {
@@ -1148,6 +884,7 @@ ul {
     font-weight: 600;
     cursor: pointer;
     margin-top: 10px;
+    transition: 0.3s ease;
 }
 
 .reservation-form .reservation-btn:hover {
@@ -1156,36 +893,9 @@ ul {
     transform: translateY(-2px);
 }
 
-.form-row .form-group {
-    flex: 1;
-    min-width: 0;
-}
-
-.reservation-container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 50px;
-}
-
-.reservation-info {
-    flex: 0 0 40%;
-    max-width: 40%;
-}
-
-.reservation-form {
-    flex: 1;
-    min-width: 0;
-}
-
-@media (max-width: 768px) {
-
-    .reservation-container {
-        flex-direction: column;
-        gap: 30px;
-    }
-
-}
+/* ==============================
+   تماس با ما
+============================== */
 
 .contact-section {
     padding: 100px 8%;
@@ -1193,21 +903,31 @@ ul {
     direction: rtl;
 }
 
+.contact-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.contact-header h2 {
+    font-size: 32px;
+    color: #263e35;
+    margin-bottom: 15px;
+}
+
 .contact-header p {
     font-size: 15px;
-    color: #777;
+    color: #777777;
     line-height: 2;
 }
 
 .contact-cards {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 22px;
     max-width: 1200px;
     margin: 0 auto;
 }
 
-/* طراحی ظاهر کارت */
 .contact-card {
     background-color: #ffffff;
     padding: 30px 22px;
@@ -1216,10 +936,15 @@ ul {
     border: 1px solid #e5edf1;
     box-shadow: 0 5px 20px rgba(38, 62, 53, 0.05);
     transition: 0.3s ease;
-    
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
-/* آیکون کارت های ارتباطی */
+.contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(38, 62, 53, 0.09);
+}
+
 .contact-icon {
     width: 55px;
     height: 55px;
@@ -1233,7 +958,6 @@ ul {
     margin: 0 auto 20px;
 }
 
-/* عنوان داخل کارت ها */
 .contact-card h3 {
     font-size: 17px;
     color: #263e35;
@@ -1241,31 +965,25 @@ ul {
     font-weight: 700;
 }
 
-/* توضیحات داخل کارت ها */
 .contact-card p {
     font-size: 13px;
-    color: #777;
+    color: #777777;
     line-height: 2;
     margin-bottom: 18px;
 }
 
-/* لینک های داخل کارت های ارتباطی */
 .contact-card a {
     display: inline-block;
     color: #397b91;
     font-size: 13px;
     font-weight: 600;
-    text-decoration: none;
     transition: 0.3s ease;
 }
 
-/* افکت هاور لینک ها */
 .contact-card a:hover {
     color: #244b3b;
 }
-   
 
-/* متن پایانی بخش ارتباطات */
 .contact-note {
     text-align: center;
     color: #82949a;
@@ -1274,261 +992,33 @@ ul {
     line-height: 2;
 }
 
-/* ریسپانسیو بخش ارتباطات */
-
-/* تبلت */
-@media (max-width: 992px) {
-    .contact-cards {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-/* موبایل */
-@media (max-width: 576px) {
-    .contact-section {
-        padding: 70px 5%;
-    }
-
-    .contact-header h2 {
-        font-size: 25px;
-    }
-
-    .contact-cards {
-        grid-template-columns: 1fr;
-        gap: 18px;
-    }
-
-    .contact-card {
-        padding: 25px 18px;
-    }
-}
-
-/* استایل کلی فوتر */
-.footer {
-    width: 100%; /* اشغال تمام عرض صفحه */
-    background-color: #f0f9fc; /* پس زمینه آبی بسیار روشن */
-    position: relative; /* موقعیت دهی به دکمه بازگشت */
-    margin-top: 80px; /* فاصله از بخش قبلی */
-}
-
-
-/* محتوای اصلی فوتر */
-.footer-container {
-    max-width: 1200px; /* حداکثر عرض محتوا */
-    margin: 0 auto; /* قرارگیری در مرکز صفحه */
-    padding: 50px 30px; /* فاصله داخلی */
-    display: flex; /* چیدمان ستون ها کنار هم */
-    justify-content: space-between; /* ایجاد فاصله بین ستون ها */
-    align-items: flex-start; /* تراز ستون ها از بالا */
-    gap: 40px; /* فاصله بین ستون ها */
-}
-
-
-/* ستون معرفی کافه */
-.footer-about {
-    max-width: 280px; /* محدود کردن عرض ستون */
-}
-
-
-/* لوگوی فوتر */
-.footer-logo {
-    display: flex; /* قرارگیری لوگو و نام کنار هم */
-    align-items: center; /* تراز عمودی */
-    gap: 10px; /* فاصله لوگو و نام */
-    margin-bottom: 15px; /* فاصله از توضیحات */
-}
-
-
-/* آیکون لوگو */
-.footer-logo span {
-    width: 42px; /* عرض آیکون */
-    height: 42px; /* ارتفاع آیکون */
-    background-color: #b9e2ef; /* پس زمینه آبی */
-    border-radius: 12px; /* گرد کردن گوشه ها */
-    display: flex; /* وسط چین کردن آیکون */
-    align-items: center;
-    justify-content: center;
-}
-
-
-/* عنوان لوگو */
-.footer-logo h3 {
-    font-size: 20px; /* اندازه نوشته */
-    color: #263e35; /* رنگ نوشته */
-    margin: 0; /* حذف فاصله پیش فرض */
-}
-
-
-/* توضیحات معرفی کافه */
-.footer-about p {
-    font-size: 13px; /* اندازه متن */
-    line-height: 2.2; /* فاصله خطوط */
-    color: #71818a; /* رنگ متن */
-}
-
-
-/* عنوان ستون های فوتر */
-.footer-links h3,
-.footer-contact h3 {
-    font-size: 15px; /* اندازه عنوان */
-    color: #263e35; /* رنگ عنوان */
-    margin-bottom: 20px; /* فاصله از محتوا */
-}
-
-
-/* حذف علامت های لیست */
-.footer-links ul {
-    list-style: none; /* حذف نقطه های لیست */
-    padding: 0; /* حذف فاصله داخلی */
-    margin: 0; /* حذف فاصله خارجی */
-}
-
-
-/* فاصله بین لینک ها */
-.footer-links li {
-    margin-bottom: 14px; /* فاصله عمودی */
-}
-
-
-/* لینک های فوتر */
-.footer-links a {
-    text-decoration: none; /* حذف زیرخط */
-    color: #71818a; /* رنگ لینک */
-    font-size: 13px; /* اندازه نوشته */
-    transition: 0.3s; /* اجرای نرم تغییرات */
-}
-
-
-/* افکت هاور لینک ها */
-.footer-links a:hover {
-    color: #2995b8; /* تغییر رنگ هنگام هاور */
-}
-
-
-/* ستون اطلاعات تماس */
-.footer-contact {
-    max-width: 280px; /* محدود کردن عرض ستون */
-}
-
-
-/* توضیحات آدرس */
-.footer-contact p {
-    font-size: 13px; /* اندازه متن */
-    line-height: 2.2; /* فاصله خطوط */
-    color: #71818a; /* رنگ نوشته */
-    margin-bottom: 15px; /* فاصله پایین */
-}
-
-
-/* شماره تماس */
-.footer-phone a {
-    text-decoration: none; /* حذف زیرخط */
-    color: #526d79; /* رنگ شماره */
-    font-size: 13px; /* اندازه نوشته */
-    direction: ltr; /* نمایش شماره از چپ به راست */
-    display: inline-block;
-}
-
-
-/* بخش شبکه اجتماعی */
-.footer-social {
-    margin-top: 12px; /* فاصله از شماره تماس */
-}
-
-
-/* لینک اینستاگرام */
-.footer-social a {
-    width: 35px; /* عرض آیکون */
-    height: 35px; /* ارتفاع آیکون */
-    background-color: white; /* پس زمینه سفید */
-    border: 1px solid #e0edf1; /* حاشیه ظریف */
-    border-radius: 10px; /* گوشه های گرد */
-    display: flex; /* وسط چین کردن آیکون */
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    color: #526d79;
-    font-size: 20px;
-    transition: 0.3s;
-}
-
-
-/* افکت هاور اینستاگرام */
-.footer-social a:hover {
-    background-color: #b9e2ef;
-    color: #263e35;
-}
-
-
-/* نوار پایینی فوتر */
-.footer-bottom {
-    border-top: 1px solid #e3eff3; /* خط جداکننده */
-    padding: 20px 30px; /* فاصله داخلی */
-    text-align: center; /* وسط چین کردن متن */
-}
-
-
-/* متن حقوق سایت */
-.footer-bottom p {
-    font-size: 12px; /* اندازه نوشته */
-    color: #81929a; /* رنگ متن */
-    margin: 0;
-}
-
-
-/* دکمه بازگشت به بالای صفحه */
-.back-to-top {
-    width: 42px; /* عرض دکمه */
-    height: 42px; /* ارتفاع دکمه */
-    background-color: white; /* رنگ پس زمینه */
-    border: 1px solid #e0edf1; /* حاشیه */
-    border-radius: 9px; /* گوشه های گرد */
-    display: flex; /* وسط چین کردن فلش */
-    align-items: center;
-    justify-content: center;
-    position: absolute; /* موقعیت مستقل */
-    top: 50%; /* قرارگیری عمودی */
-    left: 30px; /* فاصله از سمت چپ */
-    transform: translateY(-50%); /* تنظیم دقیق مرکز */
-    text-decoration: none;
-    color: #526d79;
-    font-size: 23px;
-    transition: 0.3s;
-}
-
-
-/* افکت هاور دکمه بازگشت */
-.back-to-top:hover {
-    background-color: #b9e2ef;
-    color: #263e35;
-}
-
-/* =========================
-   Footer - فوتر کافه آبان
-========================= */
+/* ==============================
+   فوتر سایت
+============================== */
 
 .footer {
+    width: 100%;
     background-color: #eaf6fb;
     padding: 60px 8% 20px;
     position: relative;
     color: #263e4a;
+    margin-top: 80px;
 }
-
-/* محتوای اصلی فوتر */
 
 .footer-container {
     max-width: 1200px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 50px;
     padding-bottom: 40px;
 }
 
-/* ستون معرفی کافه */
-
-.footer-about {
+.footer-about,
+.footer-links,
+.footer-contact {
     text-align: right;
+    min-width: 0;
 }
 
 .footer-logo {
@@ -1554,12 +1044,6 @@ ul {
     max-width: 280px;
 }
 
-/* ستون لینک های دسترسی */
-
-.footer-links {
-    text-align: right;
-}
-
 .footer-links h3,
 .footer-contact h3 {
     font-size: 19px;
@@ -1567,18 +1051,11 @@ ul {
     color: #277da1;
 }
 
-.footer-links ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
 .footer-links li {
     margin-bottom: 13px;
 }
 
 .footer-links a {
-    text-decoration: none;
     color: #526b78;
     font-size: 14px;
     transition: 0.3s;
@@ -1589,12 +1066,6 @@ ul {
     padding-right: 6px;
 }
 
-/* ستون اطلاعات تماس */
-
-.footer-contact {
-    text-align: right;
-}
-
 .footer-contact p {
     font-size: 14px;
     line-height: 2.2;
@@ -1602,18 +1073,13 @@ ul {
     margin-bottom: 18px;
 }
 
-/* شماره تماس */
-
 .footer-phone a {
-    text-decoration: none;
     color: #277da1;
     font-size: 16px;
     font-weight: bold;
     direction: ltr;
     display: inline-block;
 }
-
-/* شبکه اجتماعی */
 
 .footer-social {
     display: flex;
@@ -1630,7 +1096,6 @@ ul {
     display: flex;
     justify-content: center;
     align-items: center;
-    text-decoration: none;
     font-size: 21px;
     transition: 0.3s;
 }
@@ -1640,8 +1105,6 @@ ul {
     color: #ffffff;
     transform: translateY(-4px);
 }
-
-/* نوار پایینی فوتر */
 
 .footer-bottom {
     border-top: 1px solid #cbdfe8;
@@ -1654,8 +1117,6 @@ ul {
     color: #71838d;
 }
 
-/* دکمه بازگشت به بالا */
-
 .back-to-top {
     position: absolute;
     left: 8%;
@@ -1664,7 +1125,6 @@ ul {
     height: 42px;
     background-color: #277da1;
     color: #ffffff;
-    text-decoration: none;
     border-radius: 50%;
     display: flex;
     justify-content: center;
@@ -1678,9 +1138,403 @@ ul {
     transform: translateY(-5px);
 }
 
-/* واکنش گرایی فوتر */
+/* ==============================
+   تنظیمات تبلت
+============================== */
+
+@media (max-width: 992px) {
+
+    .site-header {
+        padding: 0 5%;
+    }
+
+    .nav-menu {
+        gap: 15px;
+    }
+
+    .nav-menu li a {
+        font-size: 13px;
+    }
+
+    .hero {
+        gap: 30px;
+        padding: 60px 5%;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-image img {
+        height: 380px;
+    }
+
+    .hero-info {
+        padding: 20px 10px;
+    }
+
+    .info-item {
+        padding: 0 12px;
+        column-gap: 8px;
+    }
+
+    .popular-products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .menu-section {
+        padding: 70px 5%;
+    }
+
+    .about-section {
+        padding: 75px 5%;
+    }
+
+    .about-content {
+        gap: 30px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .gallery-grid .card {
+        height: 230px;
+    }
+
+    .reservation-section {
+        padding: 75px 5%;
+    }
+
+    .reservation-container {
+        gap: 35px;
+    }
+
+    .reservation-info h2 {
+        font-size: 34px;
+    }
+
+    .contact-section {
+        padding: 75px 5%;
+    }
+
+    .contact-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-container {
+        gap: 30px;
+    }
+}
+
+/* ==============================
+   تنظیمات موبایل
+============================== */
 
 @media (max-width: 768px) {
+
+    /* هدر موبایل */
+
+    .site-header {
+        min-height: 75px;
+        padding: 12px 5%;
+    }
+
+    .navbar {
+        position: relative;
+        flex-wrap: nowrap;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 20px;
+        gap: 8px;
+    }
+
+    .logo img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        flex-shrink: 0;
+    }
+
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: calc(100% + 12px);
+        right: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 25px 15px;
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        z-index: 1000;
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-menu li a {
+        font-size: 14px;
+    }
+
+    .navbar > .reservation-btn {
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+
+    /* بخش اصلی */
+
+    .hero {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        padding: 45px 6%;
+        direction: rtl;
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+        line-height: 1.6;
+    }
+
+    .hero-description {
+        font-size: 14px;
+        line-height: 2;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-image {
+        width: 100%;
+        max-width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .hero-image img {
+        width: 100%;
+        max-width: 500px;
+        height: 300px;
+    }
+
+    /* اطلاعات کافه */
+
+    .hero-info {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 20px;
+    }
+
+    .info-item {
+        padding: 15px 5px;
+        border-left: none !important;
+        border-bottom: 1px solid #d6e5ea;
+    }
+
+    .info-item:last-child {
+        border-bottom: none;
+    }
+
+    /* محصولات محبوب */
+
+    .popular-section {
+        padding: 55px 5%;
+    }
+
+    .popular-products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .product-card img {
+        height: 190px;
+    }
+
+    .product-info {
+        padding: 15px;
+    }
+
+    /* منوی کافه */
+
+    .menu-section {
+        padding: 55px 5%;
+    }
+
+    .menu-header {
+        margin-bottom: 35px;
+    }
+
+    .menu-header h2 {
+        font-size: 28px;
+    }
+
+    .menu-header p {
+        font-size: 14px;
+    }
+
+    .menu-products {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-card {
+        padding: 18px 15px;
+    }
+
+    .menu-filters {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+
+    /* درباره ما */
+
+    .about-section {
+        padding: 55px 5%;
+    }
+
+    .about-content {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .about-image {
+        width: 100%;
+    }
+
+    .about-image img {
+        height: 280px;
+    }
+
+    .about-text {
+        width: 100%;
+    }
+
+    .about-text h2 {
+        font-size: 26px;
+    }
+
+    .about-text p {
+        font-size: 14px;
+    }
+
+    .about-features {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    /* گالری */
+
+    .section {
+        padding: 55px 5%;
+    }
+
+    .gallery-header h2 {
+        font-size: 27px;
+    }
+
+    .gallery-header p {
+        font-size: 14px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .gallery-grid .card {
+        height: 210px;
+    }
+
+    .lightbox {
+        padding: 15px;
+    }
+
+    .lightbox img {
+        max-width: 100%;
+        max-height: 75vh;
+    }
+
+    .lightbox-close {
+        top: 15px;
+        right: 20px;
+    }
+
+    /* رزرو میز */
+
+    .reservation-section {
+        padding: 60px 5%;
+    }
+
+    .reservation-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .reservation-info {
+        width: 100%;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .reservation-info h2 {
+        font-size: 30px;
+    }
+
+    .reservation-info p {
+        font-size: 14px;
+    }
+
+    .reservation-form {
+        width: 100%;
+        padding: 25px 20px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+        margin-bottom: 0;
+    }
+
+    /* تماس */
+
+    .contact-section {
+        padding: 60px 5%;
+    }
+
+    .contact-header h2 {
+        font-size: 27px;
+    }
+
+    .contact-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .contact-card {
+        padding: 25px 15px;
+    }
+
+    /* فوتر */
 
     .footer {
         padding: 45px 6% 20px;
@@ -1699,29 +1553,124 @@ ul {
         position: static;
         margin: 25px auto 0;
     }
-
 }
 
+/* ==============================
+   موبایل کوچک
+============================== */
 
-@media (max-width: 768px) {
+@media (max-width: 576px) {
 
-    .reservation-section {
-        padding: 60px 20px;
+    .hero {
+        padding: 40px 5%;
     }
 
-    .reservation-container {
+    .hero-content h1 {
+        font-size: 28px;
+    }
+
+    .hero-image img {
+        height: 250px;
+    }
+
+    .popular-products {
         grid-template-columns: 1fr;
-        gap: 40px;
-    }
-
-    .reservation-info {
-        width: 100%;
-        align-items: flex-start;
         gap: 20px;
     }
 
+    .product-card img {
+        height: 220px;
+    }
+
+    .menu-header h2 {
+        font-size: 25px;
+    }
+
+    .menu-card {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .menu-card .product-price {
+        white-space: normal;
+    }
+
+    .gallery-header h2 {
+        font-size: 25px;
+    }
+
+    .gallery-header p {
+        font-size: 13px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .gallery-grid .card {
+        height: 240px;
+    }
+
+    .reservation-info h2 {
+        font-size: 27px;
+    }
+
     .reservation-form {
+        padding: 22px 16px;
+    }
+
+    .contact-cards {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .contact-card {
+        padding: 25px 18px;
+    }
+
+    .footer {
+        padding: 40px 5% 20px;
+    }
+
+}
+
+/* ==============================
+   موبایل خیلی کوچک
+============================== */
+
+@media (max-width: 380px) {
+
+    .navbar > .reservation-btn {
+        padding: 9px 10px;
+        font-size: 11px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .hero-content h1 {
+        font-size: 25px;
+    }
+
+    .hero-buttons a {
         width: 100%;
     }
 
+    .filter-btn {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .reservation-time {
+        padding: 15px;
+    }
+
+}
+
+/* مخفی کردن لایت باکس هنگام بارگذاری صفحه */
+.lightbox[hidden] {
+    display: none !important;
 }
